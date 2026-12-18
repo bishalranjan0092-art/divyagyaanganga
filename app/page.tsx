@@ -475,113 +475,40 @@ export default function HomePage() {
                 ))}
               </div>
 
-              {/* Magazine Style: 1 Big Featured + Stacked Side List */}
-              {featured && (
-                <div className="grid lg:grid-cols-12 gap-7 items-stretch">
-                  {/* Left: Featured Hero Article */}
+              {/* Clean Systematic 3-Column Article Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+                {filtered.map((art) => (
                   <article
-                    onClick={() => window.location.href = `/articles/${featured.id}`}
-                    className="lg:col-span-7 bg-[#FFFDF9] border border-[#C28E36]/45 rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:shadow-md transition group"
+                    key={art.id}
+                    onClick={() => (window.location.href = `/articles/${art.id}`)}
+                    className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:shadow-lg hover:-translate-y-0.5 transition duration-300 group h-full"
                   >
-                    <div className="relative overflow-hidden">
+                    <div className="relative overflow-hidden aspect-video bg-[#160E0C]">
                       <img
-                        src={featured.cover}
-                        alt={isEn ? featured.titleEn : featured.titleHi}
-                        className="w-full h-72 sm:h-80 object-cover group-hover:scale-[1.02] transition duration-500 border-b-2 border-[#C28E36]"
+                        src={art.cover}
+                        alt={isEn ? art.titleEn : art.titleHi}
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500 border-b-2 border-[#C28E36]"
                       />
-                      <span className="absolute top-4 left-4 bg-[#160E0C]/90 text-[#F3D599] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-[#C28E36]/60">
-                        {isEn ? "Featured" : "प्रमुख लेख"}
-                      </span>
                     </div>
-                    <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
+                    <div className="p-6 flex flex-col flex-1 justify-between">
                       <div>
-                        <div className="text-xs font-bold text-[#C84B1C] uppercase mb-2">
-                          {isEn ? featured.catEn : featured.catHi}
+                        <div className="font-serif text-xs font-bold text-[#C84B1C] uppercase tracking-wide mb-2">
+                          {isEn ? art.catEn : art.catHi}
                         </div>
-                        <h4 className="text-2xl sm:text-3xl font-serif text-[#160E0C] mb-3 leading-snug group-hover:text-[#C84B1C] transition">
-                          {isEn ? featured.titleEn : featured.titleHi}
+                        <h4 className="font-serif text-xl font-bold text-[#160E0C] mb-2.5 leading-snug group-hover:text-[#C84B1C] transition line-clamp-2">
+                          {isEn ? art.titleEn : art.titleHi}
                         </h4>
                         <p className="text-sm text-[#5A4D45] line-clamp-3 leading-relaxed">
-                          {isEn ? featured.bodyEn : featured.bodyHi}
+                          {isEn ? art.bodyEn : art.bodyHi}
                         </p>
                       </div>
-                      <div className="mt-5 text-sm font-bold text-[#C84B1C]">
-                        {isEn ? "Read Full Essay →" : "पूरा लेख पढ़ें →"}
+                      <div className="mt-5 pt-3 border-t border-[#C28E36]/20 flex items-center justify-between text-sm font-bold text-[#C84B1C]">
+                        <span>{isEn ? "Read Full Essay →" : "पूरा लेख पढ़ें →"}</span>
                       </div>
                     </div>
                   </article>
-
-                  {/* Right: 3 Stacked Compact Cards (No awkward empty gap!) */}
-                  <div className="lg:col-span-5 flex flex-col gap-4 justify-between">
-                    {sideList.map((art) => (
-                      <article
-                        key={art.id}
-                        onClick={() => window.location.href = `/articles/${art.id}`}
-                        className="flex gap-4 bg-[#FFFDF9] border border-[#C28E36]/35 rounded-2xl p-3.5 cursor-pointer hover:border-[#C28E36] hover:shadow-sm transition group flex-1"
-                      >
-                        <img
-                          src={art.cover}
-                          alt={isEn ? art.titleEn : art.titleHi}
-                          className="w-28 sm:w-32 h-28 object-cover rounded-xl shrink-0 border border-[#C28E36]/30"
-                        />
-                        <div className="flex flex-col justify-between py-0.5">
-                          <div>
-                            <div className="text-[11px] font-bold text-[#C84B1C] uppercase mb-1">
-                              {isEn ? art.catEn : art.catHi}
-                            </div>
-                            <h4 className="text-base font-semibold text-[#160E0C] line-clamp-2 leading-snug group-hover:text-[#C84B1C] transition">
-                              {isEn ? art.titleEn : art.titleHi}
-                            </h4>
-                            <p className="text-xs text-[#5A4D45] line-clamp-2 mt-1">
-                              {isEn ? art.bodyEn : art.bodyHi}
-                            </p>
-                          </div>
-                          <span className="text-xs font-bold text-[#C84B1C] mt-1">
-                            {isEn ? "Read →" : "पढ़ें →"}
-                          </span>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Remaining Articles (5th onwards) in Clean 3-Column Grid */}
-              {rest.length > 0 && (
-                <div className={`grid gap-7 mt-8 ${rest.length === 1 ? "grid-cols-1 max-w-3xl mx-auto" : rest.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
-                  {rest.map((art) => (
-                    <article
-                      key={art.id}
-                      onClick={() => window.location.href = `/articles/${art.id}`}
-                      className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition shadow-sm cursor-pointer"
-                    >
-                      <div>
-                        <img
-                          src={art.cover}
-                          alt={isEn ? art.titleEn : art.titleHi}
-                          className="w-full h-52 object-cover border-b-2 border-[#C28E36]"
-                        />
-                        <div className="p-6">
-                          <div className="text-xs font-bold text-[#C84B1C] uppercase mb-2">
-                            {isEn ? art.catEn : art.catHi}
-                          </div>
-                          <h4 className="text-xl text-[#160E0C] mb-3 leading-snug">
-                            {isEn ? art.titleEn : art.titleHi}
-                          </h4>
-                          <p className="text-sm text-[#5A4D45] line-clamp-3">
-                            {isEn ? art.bodyEn : art.bodyHi}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="px-6 pb-6">
-                        <span className="text-sm font-bold text-[#C84B1C]">
-                          {isEn ? "Read Full Essay →" : "पूरा लेख पढ़ें →"}
-                        </span>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
+                ))}
+              </div>
             </>
           );
         })()}
