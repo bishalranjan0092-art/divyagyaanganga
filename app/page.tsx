@@ -331,7 +331,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <aside className="relative overflow-hidden lg:col-span-5 rounded-[40px] bg-[#160E0C] border border-[#F3D599]/40 shadow-2xl min-h-[540px] flex flex-col">
+          <aside className="relative overflow-hidden lg:col-span-5 rounded-[64px] bg-[#160E0C] border border-[#F3D599]/40 shadow-2xl min-h-[540px] flex flex-col">
             <img
               src="/images/kedarnath-card.png"
               alt="Kedarnath Temple"
@@ -340,23 +340,23 @@ export default function HomePage() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#160E0C]/75 via-[#160E0C]/35 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#160E0C]/80 via-[#160E0C]/40 to-transparent"
             />
-            <div className="relative z-10 px-8 pt-12 pb-6">
-              <div className="text-center pb-3 mb-5 border-b border-[#F3D599]/35 text-[11px] tracking-widest uppercase text-[#F3D599] font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+            <div className="relative z-10 px-8 pt-8 pb-4">
+              <div className="text-center pb-2 mb-3 border-b border-[#F3D599]/35 text-[11px] tracking-widest uppercase text-[#F3D599] font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
                 {isEn ? "❖ FEATURED EDITORIAL ❖" : "❖ विशेष संपादकीय पाठ ❖"}
               </div>
-              <div className="space-y-5">
+              <div className="space-y-2.5">
                 {articles.slice(0, 3).map((art) => (
                   <div
                     key={art.id}
                     onClick={() => (window.location.href = `/articles/${art.id}`)}
-                    className="pb-4 border-b border-white/20 last:border-none cursor-pointer group text-center"
+                    className="pb-2.5 border-b border-white/20 last:border-none cursor-pointer group text-center"
                   >
-                    <span className="text-[11px] font-bold text-[#FF9E6D] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                    <span className="text-[10px] font-bold text-[#FF9E6D] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
                       {isEn ? art.catEn : art.catHi}
                     </span>
-                    <h4 className="text-base font-semibold text-white group-hover:text-[#F3D599] transition mt-0.5 leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                    <h4 className="text-sm font-semibold text-white group-hover:text-[#F3D599] transition mt-0.5 leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
                       {isEn ? art.titleEn : art.titleHi}
                     </h4>
                   </div>
