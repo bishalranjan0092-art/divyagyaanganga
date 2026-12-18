@@ -9,13 +9,20 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-noto-sans-devanagari), "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-serif: var(--font-tiro-devanagari-hindi), "Tiro Devanagari Hindi", Georgia, serif;
+  --font-serif: var(--font-rozha-one), "Rozha One", "Noto Sans Devanagari", serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-noto-sans-devanagari), "Noto Sans Devanagari", system-ui, sans-serif;
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-rozha-one), "Rozha One", "Noto Sans Devanagari", serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
