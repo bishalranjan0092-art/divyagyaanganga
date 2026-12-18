@@ -178,6 +178,7 @@ export default function HomePage() {
     }
   }
   const [selectedInterest, setSelectedInterest] = useState(isEn ? "Haridwar - Rishikesh Spiritual Tour" : "हरिद्वार - ऋषिकेश आध्यात्मिक यात्रा");
+  const [cart, setCart] = useState<{id: string; name: string; price: string}[]>([]);
   const [uName, setUName] = useState("");
   const [uPhone, setUPhone] = useState("");
   const [uCity, setUCity] = useState("");
@@ -865,19 +866,74 @@ export default function HomePage() {
                             {isEn ? "+ Shipping as per pincode" : "+ डिलीवरी शुल्क पिनकोड के अनुसार"}
                           </p>
                         </div>
-                        <a
-                          href={`https://wa.me/919120329548?text=${waText}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="px-4 py-2 rounded-full bg-[#C84B1C] hover:bg-[#A63A11] text-white text-xs font-bold transition whitespace-nowrap"
-                        >
-                          {isEn ? "Order on WhatsApp →" : "WhatsApp ऑर्डर →"}
-                        </a>
+                        {(() => {
+                          const itemKey = isGanga ? `${item.id}-${gangaSize}` : item.id;
+                          const itemLabel = isGanga
+                            ? `${isEn ? item.nameEn : item.nameHi} (${gangaSize})`
+                            : (isEn ? item.nameEn : item.nameHi);
+                          const inCart = cart.some((c) => c.id === itemKey);
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (inCart) {
+                                  setCart(cart.filter((c) => c.id !== itemKey));
+                                } else {
+                                  setCart([...cart, { id: itemKey, name: itemLabel, price: displayPrice }]);
+                                }
+                              }}
+                              className={`px-4 py-2 rounded-full text-xs font-bold transition whitespace-nowrap cursor-pointer ${
+                                inCart
+                                  ? "bg-[#160E0C] text-[#F3D599] border border-[#C28E36]"
+                                  : "bg-[#C84B1C] hover:bg-[#A63A11] text-white"
+                              }`}
+                            >
+                              {inCart
+                                ? (isEn ? "Added ✓" : "लिस्ट में जुड़ा ✓")
+                                : (isEn ? "+ Add to List" : "+ लिस्ट में जोड़ें")}
+                            </button>
+                          );
+                        })()}
                       </div>
                     </div>
                   );
                 })}
               </div>
+              {cart.length > 0 && (
+                <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-xl bg-[#160E0C] text-[#FAF6EE] border-2 border-[#C28E36] rounded-2xl px-5 py-3.5 shadow-2xl flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-xs text-[#F3D599] font-bold">
+                      {isEn ? `${cart.length} item(s) in your list` : `आपकी लिस्ट में ${cart.length} सामग्री`}
+                    </p>
+                    <p className="text-[11px] text-[#CFC3B4] truncate max-w-[210px] sm:max-w-[300px]">
+                      {cart.map((c) => c.name).join(", ")}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setCart([])}
+                      className="text-[11px] text-[#CFC3B4] hover:text-white underline cursor-pointer"
+                    >
+                      {isEn ? "Clear" : "हटाएं"}
+                    </button>
+                    <a
+                      href={`https://wa.me/919120329548?text=${encodeURIComponent(
+                        (isEn
+                          ? "Namaste! I would like to order these items from Divya Gyaan Ganga:\n\n"
+                          : "नमस्ते! मैं दिव्य ज्ञान गंगा से निम्नलिखित सामग्री ऑर्डर करना चाहता/चाहती हूँ:\n\n") +
+                        cart.map((c, i) => `${i + 1}. ${c.name} — ${c.price}`).join("\n") +
+                        (isEn ? "\n\nPlease share total with shipping." : "\n\nकृपया डिलीवरी शुल्क सहित कुल राशि बताएं।")
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-[#0B1F12] text-xs font-bold whitespace-nowrap transition"
+                    >
+                      {isEn ? "Order All on WhatsApp →" : "WhatsApp पर ऑर्डर करें →"}
+                    </a>
+                  </div>
+                </div>
+              )}
             </>
           );
         })()}
