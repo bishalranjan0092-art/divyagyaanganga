@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: npm install dotenv
+      - run: npm install && npm install --no-save dotenv @google/generative-ai firebase-admin
       - name: Generate Daily Sanatan Draft
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
