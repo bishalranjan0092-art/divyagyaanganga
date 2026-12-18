@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Devanagari, Rozha_One } from "next/font/google";
+import { Noto_Sans_Devanagari, Karma } from "next/font/google";
 import "./globals.css";
 
 const notoSansDevanagari = Noto_Sans_Devanagari({
@@ -9,10 +9,10 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
   display: "swap",
 });
 
-const rozhaOne = Rozha_One({
-  variable: "--font-rozha-one",
+const karma = Karma({
+  variable: "--font-karma",
   subsets: ["devanagari", "latin"],
-  weight: ["400"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html
       lang="hi"
-      className={`${notoSansDevanagari.variable} ${rozhaOne.variable} h-full antialiased`}
+      className={`${notoSansDevanagari.variable} ${karma.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>
