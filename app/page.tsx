@@ -331,14 +331,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          <aside className="relative overflow-hidden lg:col-span-5 rounded-full bg-[#160E0C] border-2 border-[#F3D599]/40 shadow-2xl min-h-[540px] flex flex-col">
+          <aside className="relative overflow-hidden lg:col-span-5 rounded-2xl bg-[#160E0C] border border-[#F3D599]/40 shadow-2xl min-h-[540px] flex flex-col">
             <img
               src="/images/kedarnath-card.png"
               alt="Kedarnath Temple"
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom"
             />
-            <div className="relative z-10 mx-auto mt-10 w-[86%] rounded-full bg-[#120A08]/92 border border-[#F3D599]/30 px-7 py-10 shadow-xl backdrop-blur-sm">
+            <div className="relative z-10 mx-auto mt-8 w-[84%] rounded-[80px] bg-[#120A08]/95 border border-[#F3D599]/25 px-7 py-9 shadow-xl backdrop-blur-sm">
               <div className="text-center pb-3 mb-4 border-b border-[#F3D599]/30 text-[11px] tracking-widest uppercase text-[#F3D599] font-bold">
                 {isEn ? "❖ FEATURED EDITORIAL ❖" : "❖ विशेष संपादकीय पाठ ❖"}
               </div>
