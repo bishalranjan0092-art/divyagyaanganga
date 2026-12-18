@@ -974,34 +974,48 @@ export default function HomePage() {
         <div className="grid md:grid-cols-3 gap-6">
           {[
             {
-              quoteHi: "“हरिद्वार और काशी यात्रा के दौरान दिव्य ज्ञान गंगा के मार्गदर्शन से हमें दर्शन और पूजन में अद्भुत शांति मिली।”",
-              quoteEn: "“The guidance from Divya Gyaan Ganga made our Haridwar and Kashi pilgrimage truly peaceful and effortless.”",
+              quoteHi: "“हरिद्वार हर की पौड़ी से मंगाया गया गंगाजल और 5 मुखी रुद्राक्ष माला बिल्कुल शुद्ध और अच्छी पैकिंग में मिली। गृह प्रवेश पूजन में बड़ा आनंद आया।”",
+              quoteEn: "“The Gangajal from Har Ki Pauri and 5 Mukhi Rudraksha Mala arrived pure and well-packed. It made our Griha Pravesh puja truly special.”",
               nameHi: "राजेश शर्मा",
               nameEn: "Rajesh Sharma",
               cityHi: "लखनऊ",
               cityEn: "Lucknow",
+              tagHi: "गंगाजल एवं रुद्राक्ष",
+              tagEn: "Gangajal & Rudraksha",
             },
             {
-              quoteHi: "“यहाँ के एकादशी और व्रत से जुड़े लेख बेहद प्रमाणिक और सरल भाषा में होते हैं। मैं रोज़ सुबह श्लोक पढ़ता हूँ।”",
-              quoteEn: "“The essays on Ekadashi and sacred fasts are authentic and easy to understand. I read the daily shloka every morning.”",
+              quoteHi: "“यहाँ के एकादशी और व्रत से जुड़े लेख बेहद प्रमाणिक और सरल भाषा में होते हैं। मैं रोज़ सुबह श्लोक पढ़ती हूँ।”",
+              quoteEn: "“The articles on Ekadashi and sacred fasts are authentic and easy to understand. I read the daily shloka every morning.”",
               nameHi: "अनिता वर्मा",
               nameEn: "Anita Verma",
               cityHi: "वाराणसी",
               cityEn: "Varanasi",
+              tagHi: "नियमित पाठक",
+              tagEn: "Regular Reader",
             },
             {
-              quoteHi: "“परिवार के साथ ऋषिकेश की आध्यात्मिक यात्रा बहुत व्यवस्थित रही। पूरी टीम का व्यवहार अत्यंत विनम्र था।”",
-              quoteEn: "“Our family spiritual trip to Rishikesh was very well organized. The entire team was deeply courteous.”",
+              quoteHi: "“परिवार के साथ ऋषिकेश और हरिद्वार की आध्यात्मिक यात्रा बहुत व्यवस्थित रही। दर्शन से लेकर रुकने तक पूरी टीम का व्यवहार अत्यंत विनम्र था।”",
+              quoteEn: "“Our family pilgrimage to Rishikesh and Haridwar was very well organized. From darshan to stay, the entire team was deeply courteous.”",
               nameHi: "डॉ. सुरेश तिवारी",
               nameEn: "Dr. Suresh Tiwari",
               cityHi: "गोरखपुर",
               cityEn: "Gorakhpur",
+              tagHi: "परिवार तीर्थ यात्रा",
+              tagEn: "Family Pilgrimage",
             },
           ].map((item, idx) => (
-            <div key={idx} className="bg-[#FFFDF9] border border-[#C28E36]/35 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
-              <p className="text-sm text-[#5A4D45] leading-relaxed italic">
-                {isEn ? item.quoteEn : item.quoteHi}
-              </p>
+            <div key={idx} className="bg-[#FFFDF9] border border-[#C28E36]/35 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[#C28E36] text-xs tracking-widest">★★★★★</span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#F3D599]/35 text-[#8F6518] text-[10px] font-bold">
+                    {isEn ? item.tagEn : item.tagHi}
+                  </span>
+                </div>
+                <p className="text-sm text-[#5A4D45] leading-relaxed italic">
+                  {isEn ? item.quoteEn : item.quoteHi}
+                </p>
+              </div>
               <div className="mt-4 pt-3 border-t border-[#C28E36]/25 flex items-center justify-between">
                 <span className="text-sm font-bold text-[#160E0C]">
                   {isEn ? item.nameEn : item.nameHi}
