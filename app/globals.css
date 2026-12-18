@@ -56,3 +56,19 @@ h3, h4 {
 .splash-full-zoom {
   animation: splashFullZoom 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+@keyframes dggFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dgg-fade-up {
+  opacity: 0;
+  animation: dggFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

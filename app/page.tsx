@@ -475,39 +475,93 @@ export default function HomePage() {
                 ))}
               </div>
 
-              {/* Clean Systematic 3-Column Article Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
-                {filtered.map((art) => (
+              {/* Featured Latest Article + Auto-Adjustable Animated Grid */}
+              <div key={selectedCat} className="space-y-8">
+                {filtered[0] && (
                   <article
-                    key={art.id}
-                    onClick={() => (window.location.href = `/articles/${art.id}`)}
-                    className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:shadow-lg hover:-translate-y-0.5 transition duration-300 group h-full"
+                    onClick={() => (window.location.href = `/articles/${filtered[0].id}`)}
+                    className="dgg-fade-up grid grid-cols-1 lg:grid-cols-12 bg-[#FFFDF9] border border-[#C28E36]/45 rounded-3xl overflow-hidden cursor-pointer hover:shadow-2xl hover:border-[#C28E36] transition-all duration-500 group"
                   >
-                    <div className="relative overflow-hidden aspect-video bg-[#160E0C]">
+                    <div className="lg:col-span-7 relative overflow-hidden aspect-[16/10] lg:aspect-auto lg:min-h-[360px] bg-[#160E0C]">
                       <img
-                        src={art.cover}
-                        alt={isEn ? art.titleEn : art.titleHi}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500 border-b-2 border-[#C28E36]"
+                        src={filtered[0].cover}
+                        alt={isEn ? filtered[0].titleEn : filtered[0].titleHi}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                       />
+                      <span className="absolute top-4 left-4 inline-flex items-center gap-2 bg-[#160E0C]/90 text-[#F3D599] text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-[#C28E36]/60 backdrop-blur-sm">
+                        <span className="w-2 h-2 rounded-full bg-[#FF9E6D] animate-pulse" />
+                        {isEn ? "Latest Article" : "नवीनतम लेख"}
+                      </span>
                     </div>
-                    <div className="p-6 flex flex-col flex-1 justify-between">
+                    <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
                       <div>
-                        <div className="font-serif text-xs font-bold text-[#C84B1C] uppercase tracking-wide mb-2">
-                          {isEn ? art.catEn : art.catHi}
+                        <div className="font-serif text-xs font-bold text-[#C84B1C] uppercase tracking-wider mb-3">
+                          {isEn ? filtered[0].catEn : filtered[0].catHi}
                         </div>
-                        <h4 className="font-serif text-xl font-bold text-[#160E0C] mb-2.5 leading-snug group-hover:text-[#C84B1C] transition line-clamp-2">
-                          {isEn ? art.titleEn : art.titleHi}
+                        <h4 className="font-serif text-2xl sm:text-3xl font-bold text-[#160E0C] mb-4 leading-snug group-hover:text-[#C84B1C] transition-colors duration-300">
+                          {isEn ? filtered[0].titleEn : filtered[0].titleHi}
                         </h4>
-                        <p className="text-sm text-[#5A4D45] line-clamp-3 leading-relaxed">
-                          {isEn ? art.bodyEn : art.bodyHi}
+                        <p className="text-sm sm:text-[15px] text-[#5A4D45] line-clamp-4 leading-relaxed">
+                          {isEn ? filtered[0].bodyEn : filtered[0].bodyHi}
                         </p>
                       </div>
-                      <div className="mt-5 pt-3 border-t border-[#C28E36]/20 flex items-center justify-between text-sm font-bold text-[#C84B1C]">
-                        <span>{isEn ? "Read Full Essay →" : "पूरा लेख पढ़ें →"}</span>
+                      <div className="mt-7 pt-4 border-t border-[#C28E36]/25 flex items-center justify-between text-sm font-bold text-[#C84B1C]">
+                        <span>{isEn ? "Read Full Essay" : "पूरा लेख पढ़ें"}</span>
+                        <span className="inline-block transform group-hover:translate-x-1.5 transition-transform duration-300">→</span>
                       </div>
                     </div>
                   </article>
-                ))}
+                )}
+
+                {filtered.length > 1 && (() => {
+                  const restItems = filtered.slice(1);
+                  const gridCols =
+                    restItems.length === 1
+                      ? "grid-cols-1 max-w-2xl mx-auto"
+                      : restItems.length === 2
+                      ? "grid-cols-1 md:grid-cols-2"
+                      : restItems.length % 4 === 0
+                      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+                      : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+
+                  return (
+                    <div className={`grid ${gridCols} gap-6 items-stretch`}>
+                      {restItems.map((art, idx) => (
+                        <article
+                          key={art.id}
+                          onClick={() => (window.location.href = `/articles/${art.id}`)}
+                          style={{ animationDelay: `${(idx + 1) * 110}ms` }}
+                          className="dgg-fade-up bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:shadow-xl hover:-translate-y-1.5 hover:border-[#C28E36] transition-all duration-300 group h-full"
+                        >
+                          <div className="relative overflow-hidden aspect-video bg-[#160E0C]">
+                            <img
+                              src={art.cover}
+                              alt={isEn ? art.titleEn : art.titleHi}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out border-b-2 border-[#C28E36]"
+                            />
+                          </div>
+                          <div className="p-5 flex flex-col flex-1 justify-between">
+                            <div>
+                              <div className="font-serif text-[11px] font-bold text-[#C84B1C] uppercase tracking-wide mb-2">
+                                {isEn ? art.catEn : art.catHi}
+                              </div>
+                              <h4 className="font-serif text-lg font-bold text-[#160E0C] mb-2 leading-snug group-hover:text-[#C84B1C] transition-colors line-clamp-2">
+                                {isEn ? art.titleEn : art.titleHi}
+                              </h4>
+                              <p className="text-xs sm:text-sm text-[#5A4D45] line-clamp-3 leading-relaxed">
+                                {isEn ? art.bodyEn : art.bodyHi}
+                              </p>
+                            </div>
+                            <div className="mt-4 pt-3 border-t border-[#C28E36]/20 flex items-center justify-between text-xs sm:text-sm font-bold text-[#C84B1C]">
+                              <span>{isEn ? "Read Full Essay" : "पूरा लेख पढ़ें"}</span>
+                              <span className="inline-block transform group-hover:translate-x-1.5 transition-transform duration-300">→</span>
+                            </div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  );
+                })()}
               </div>
             </>
           );
