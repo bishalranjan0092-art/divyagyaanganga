@@ -3,61 +3,89 @@
 import { useEffect, useState } from "react";
 
 export default function SplashScreen() {
-  const [visible, setVisible] = useState(true);
-  const [dissolving, setDissolving] = useState(false);
+  const [phase, setPhase] = useState<"start" | "zoom" | "dissolve" | "done">("start");
 
   useEffect(() => {
     if (sessionStorage.getItem("dgg_splash_seen")) {
-      setVisible(false);
+      setPhase("done");
       return;
     }
 
-    // 1.8s tak logo smoothly bada hoga, uske baad 1.1s ka smooth dissolve
-    const dissolveTimer = setTimeout(() => setDissolving(true), 1800);
-    const hideTimer = setTimeout(() => {
-      setVisible(false);
+    // Force browser to paint scale(0.05) first, then start smooth zoom-in
+    const raf = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setPhase("zoom");
+      });
+    });
+
+    const dissolveTimer = setTimeout(() => {
+      setPhase("dissolve");
+    }, 1950);
+
+    const doneTimer = setTimeout(() => {
       sessionStorage.setItem("dgg_splash_seen", "1");
-    }, 2950);
+      setPhase("done");
+    }, 3200);
 
     return () => {
+      cancelAnimationFrame(raf);
       clearTimeout(dissolveTimer);
-      clearTimeout(hideTimer);
+      clearTimeout(doneTimer);
     };
   }, []);
 
-  if (!visible) return null;
+  if (phase === "done") return null;
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-[#090605] overflow-hidden transition-opacity duration-[1100ms] ease-in-out ${
-        dissolving ? "opacity-0 pointer-events-none" : "opacity-100"
-      }`}
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#090605] overflow-hidden"
+      style={{
+        opacity: phase === "dissolve" ? 0 : 1,
+        transition: "opacity 1200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        pointerEvents: phase === "dissolve" ? "none" : "auto",
+      }}
     >
-      {/* Soft Golden Ambient Glow */}
+      {/* Ambient Golden Glow */}
       <div
-        className={`absolute w-[95vmin] h-[95vmin] rounded-full bg-[#C28E36]/20 blur-3xl transition-all duration-[1100ms] ${
-          dissolving ? "scale-125 opacity-0" : "scale-100 opacity-100"
-        }`}
+        className="absolute w-[90vmin] h-[90vmin] rounded-full bg-[#C28E36]/20 blur-3xl"
+        style={{
+          transform:
+            phase === "start"
+              ? "scale(0.1)"
+              : phase === "zoom"
+              ? "scale(1)"
+              : "scale(1.3)",
+          opacity: phase === "start" ? 0 : phase === "zoom" ? 1 : 0,
+          transition:
+            phase === "zoom"
+              ? "transform 1800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 800ms ease-out"
+              : "transform 1200ms ease-in-out, opacity 1200ms ease-in-out",
+        }}
       />
 
-      {/* Logo: zero se full zoom + seamless radial edge blend + dissolve scale */}
-      <div
-        className={`relative z-10 flex items-center justify-center transition-all duration-[1100ms] ease-in-out ${
-          dissolving ? "scale-[1.18] opacity-0 blur-[2px]" : "splash-full-zoom"
-        }`}
-      >
-        <img
-          src="/images/logo.webp"
-          alt="Divya Gyaan Ganga"
-          className="w-[82vmin] h-[82vmin] max-w-[90vw] max-h-[90vh] object-contain"
-          style={{
-            WebkitMaskImage:
-              "radial-gradient(circle, rgba(0,0,0,1) 58%, rgba(0,0,0,0.85) 68%, rgba(0,0,0,0) 76%)",
-            maskImage:
-              "radial-gradient(circle, rgba(0,0,0,1) 58%, rgba(0,0,0,0.85) 68%, rgba(0,0,0,0) 76%)",
-          }}
-        />
-      </div>
+      {/* Logo: Guaranteed scale 0.05 → 1 → dissolve */}
+      <img
+        src="/images/logo.webp"
+        alt="Divya Gyaan Ganga"
+        className="relative z-10 w-[82vmin] h-[82vmin] max-w-[90vw] max-h-[90vh] object-contain will-change-transform"
+        style={{
+          transform:
+            phase === "start"
+              ? "scale(0.05)"
+              : phase === "zoom"
+              ? "scale(1)"
+              : "scale(1.22)",
+          opacity: phase === "start" ? 0 : phase === "zoom" ? 1 : 0,
+          transition:
+            phase === "zoom"
+              ? "transform 1800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 600ms ease-out"
+              : "transform 1200ms cubic-bezier(0.4, 0, 0.2, 1), opacity 1100ms cubic-bezier(0.4, 0, 0.2, 1)",
+          WebkitMaskImage:
+            "radial-gradient(circle, rgba(0,0,0,1) 56%, rgba(0,0,0,0.85) 66%, rgba(0,0,0,0) 75%)",
+          maskImage:
+            "radial-gradient(circle, rgba(0,0,0,1) 56%, rgba(0,0,0,0.85) 66%, rgba(0,0,0,0) 75%)",
+        }}
+      />
     </div>
   );
 }
