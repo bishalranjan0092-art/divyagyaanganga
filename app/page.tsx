@@ -333,13 +333,13 @@ export default function HomePage() {
 
           <aside className="relative lg:col-span-5 px-6 py-10">
             <img
-              src="/images/kedarnath-card.png"
+              src="/images/kedarnath-transparent.png"
               alt="Kedarnath Temple"
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom opacity-70"
+              className="pointer-events-none absolute -inset-x-6 -bottom-6 top-0 w-[calc(100%+3rem)] h-[calc(100%+1.5rem)] object-contain object-bottom opacity-65"
               style={{
-                WebkitMaskImage: "radial-gradient(ellipse 85% 85% at 50% 55%, black 40%, transparent 100%)",
-                maskImage: "radial-gradient(ellipse 85% 85% at 50% 55%, black 40%, transparent 100%)",
+                WebkitMaskImage: "radial-gradient(ellipse 80% 80% at 50% 70%, black 55%, transparent 100%)",
+                maskImage: "radial-gradient(ellipse 80% 80% at 50% 70%, black 55%, transparent 100%)",
               }}
             />
             <div className="relative z-10 text-center pb-3 mb-5 border-b border-[#F3D599]/40 text-xs tracking-widest uppercase text-[#F3D599] font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
@@ -350,7 +350,7 @@ export default function HomePage() {
                 <div
                   key={art.id}
                   onClick={() => window.location.href = `/articles/${art.id}`}
-                  className="pb-4 border-b border-white/20 last:border-none cursor-pointer group"
+                  className="pb-4 border-b border-white/25 last:border-none cursor-pointer group"
                 >
                   <span className="text-[11px] font-bold text-[#FF9E6D] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
                     {isEn ? art.catEn : art.catHi}
