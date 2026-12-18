@@ -1,69 +1,1187 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import {useEffect, useState, useRef} from "react";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "@/lib/firebase";
+
+interface Article {
+  id: string;
+  catHi: string;
+  catEn: string;
+  titleHi: string;
+  titleEn: string;
+  shloka: string;
+  cover: string;
+  bodyHi: string;
+  bodyEn: string;
+  interest: string;
+}
+
+interface TourItem {
+  id: string;
+  durHi: string;
+  durEn: string;
+  titleHi: string;
+  titleEn: string;
+  img: string;
+  descHi: string;
+  descEn: string;
+  ptsHi: string;
+  ptsEn: string;
+}
+
+const DEFAULT_ARTICLES: Article[] = [
+  {
+    id: "haridwar",
+    catHi: "तीर्थ परिचय • 6 मिनट पाठ",
+    catEn: "PILGRIMAGE GUIDE • 6 MIN READ",
+    titleHi: "हरिद्वार और ऋषिकेश: हिमालय की गोद में आध्यात्मिक शांति के दो केंद्र",
+    titleEn: "Haridwar & Rishikesh: Twin Gateways to Himalayan Spirituality",
+    shloka: "॥ गंगे च यमुने चैव गोदावरि सरस्वति । नर्मदे सिन्धु कावेरि जलेऽस्मिन् सन्निधिं कुरु ॥",
+    cover: "/images/tour-haridwar.png",
+    bodyHi:
+      "भारत की आध्यात्मिक यात्रा में हरिद्वार और ऋषिकेश का स्थान अद्वितीय है। शास्त्रों में हरिद्वार को 'मायापुरी' और सप्तपुरियों में प्रमुख मोक्षदायिनी नगरी कहा गया है। यहीं से माँ गंगा हिमालय की दुर्गम कंदराओं को पार कर मानव कल्याण के लिए समतल भूमि पर अवतरित होती हैं।\n\nहर की पौड़ी के ब्रह्मकुंड पर प्रतिदिन सूर्यास्त के समय होने वाली गंगा आरती में जब सैकड़ों प्रज्वलित दीप जल की धारा में प्रवाहित होते हैं, तो संपूर्ण वातावरण वैदिक मंत्रों और शंखनाद से गूंज उठता है।\n\nहरिद्वार से मात्र 24 किलोमीटर दूर ऋषिकेश प्राचीन ऋषि-मुनियों की तपोभूमि रहा है। यहाँ के आश्रमों में प्रातः कालीन ध्यान, प्राणायाम और भगवद्गीता स्वाध्याय साधकों को जीवन की नई दिशा प्रदान करता है।",
+    bodyEn:
+      "In the sacred geography of India, Haridwar and Rishikesh hold an irreplaceable place. Revered in ancient scriptures as one of the seven sacred cities (Saptapuri), Haridwar marks the exact threshold where the holy River Ganga descends from the Himalayas onto the northern plains.\n\nAt dusk, the evening Ganga Aarti at Har Ki Pauri transforms the riverbanks into a sea of golden oil lamps, Vedic hymns, and conch resonance.\n\nJust 24 kilometers upstream lies Rishikesh, historically known as the land of sages, offering authentic yoga, mantra meditation, and quiet contemplation along the turquoise waters of the Ganga.",
+    interest: "Haridwar - Rishikesh Spiritual Tour",
+  },
+  {
+    id: "kashi",
+    catHi: "सांस्कृतिक धरोहर • 7 मिनट पाठ",
+    catEn: "CULTURAL HERITAGE • 7 MIN READ",
+    titleHi: "काशी, प्रयागराज और अयोध्या: सनातन संस्कृति का पावन त्रिकोण",
+    titleEn: "Kashi, Prayagraj & Ayodhya: The Sacred Triangle of India",
+    shloka: "॥ काश्यां हि काशते काशी काशी सर्वप्रकाशिका ॥",
+    cover: "/images/tour-kashi.png",
+    bodyHi:
+      "उत्तर भारत की आध्यात्मिक चेतना का केंद्र काशी, प्रयागराज और अयोध्या का यह पावन त्रिकोण है। काशी—जिसे अविमुक्त क्षेत्र कहा जाता है—सदियों से वेद, व्याकरण, संगीत और दर्शन की राजधानी रही है।\n\nप्रयागराज में गंगा, यमुना और अदृश्य सरस्वती का त्रिवेणी संगम है, जबकि अयोध्या धाम में पावन सरयू नदी के तट पर भगवान श्री राम के आदर्श, धर्म और लोककल्याण की परंपरा आज भी जीवंत है।",
+    bodyEn:
+      "The spiritual heartland of northern India beats along the sacred triangle of Kashi, Prayagraj, and Ayodhya. Kashi has shone for millennia as a center of Vedic learning, classical music, and Shaiva philosophy.\n\nPrayagraj hosts the sacred Triveni Sangam, while Ayodhya along the River Sarayu stands as the timeless birthplace of Lord Sri Rama.",
+    interest: "Kashi - Prayagraj - Ayodhya Heritage Tour",
+  },
+  {
+    id: "vrindavan",
+    catHi: "भक्ति दर्शन • 5 मिनट पाठ",
+    catEn: "BHAKTI PHILOSOPHY • 5 MIN READ",
+    titleHi: "ब्रज और वृंदावन: प्रेम, संकीर्तन और मंदिर स्थापत्य की दिव्य परंपरा",
+    titleEn: "Braj & Vrindavan: The Living Tradition of Devotion & Sacred Chant",
+    shloka: "॥ राधे राधे गोविंद, गोविंद राधे ॥",
+    cover: "/images/tour-vrindavan.png",
+    bodyHi:
+      "ब्रज भूमि और वृंदावन भारतीय भक्ति परंपरा का हृदय है। यहाँ आध्यात्मिकता केवल शास्त्रों के अध्ययन तक सीमित नहीं, बल्कि संगीत, संकीर्तन, सेवा और प्रेममय भक्ति के रूप में हर मंदिर प्रांगण में जीवंत दिखाई देती है।\n\nयमुना आरती और श्री गिरिराज गोवर्धन की परिक्रमा प्रकृति, भक्ति और सनातन संस्कृति के प्रति कृतज्ञता व्यक्त करने का अनुपम माध्यम है।",
+    bodyEn:
+      "The sacred land of Braj and Vrindavan represents the devotional heart of Indian spirituality. Here, philosophy transforms into living devotion expressed through temple kirtans, hospitality, and sacred music.\n\nWalking the sacred Govardhan parikrama path and attending evening Yamuna Aarti offer a deeply grounding immersion into India's Bhakti tradition.",
+    interest: "Mathura - Vrindavan Bhakti Retreat",
+  },
+];
+
+const DEFAULT_TOURS: TourItem[] = [
+  {
+    id: "t1",
+    durHi: "5 दिन / 4 रात • हिमालय व गंगा",
+    durEn: "5 DAYS / 4 NIGHTS • HIMALAYAN GANGA",
+    titleHi: "हरिद्वार – ऋषिकेश – देवप्रयाग आध्यात्मिक प्रवास",
+    titleEn: "Haridwar, Rishikesh & Devprayag Ashram Immersion",
+    img: "/images/tour-haridwar.png",
+    descHi: "गंगा आरती, वैदिक यज्ञ सहभागिता, हिमालय के शांत आश्रमों में ध्यान और संगम दर्शन।",
+    descEn: "Experience evening Ganga Aarti, traditional Vedic fire rituals, guided ashram stays, and the sacred confluence at Devprayag.",
+    ptsHi: "अंग्रेजी एवं हिंदी जानकार आध्यात्मिक गाइड, आश्रम निवास व सात्विक भोजन, गंगा तट पर विशेष संकल्प पूजा",
+    ptsEn: "Bilingual Spiritual & Cultural Host, Clean Ashram/Heritage Stay & Private Transport, Authentic Vedic Rituals on Ganga",
+  },
+  {
+    id: "t2",
+    durHi: "6 दिन / 5 रात • सनातन त्रिकोण",
+    durEn: "6 DAYS / 5 NIGHTS • SACRED TRIANGLE",
+    titleHi: "काशी – प्रयागराज – अयोध्या तीर्थ दर्शन यात्रा",
+    titleEn: "Kashi, Prayagraj & Ayodhya Heritage Pilgrimage",
+    img: "/images/tour-kashi.png",
+    descHi: "बाबा विश्वनाथ दर्शन, नौका विहार, त्रिवेणी संगम स्नान और श्री राम जन्मभूमि अयोध्या की संपूर्ण यात्रा।",
+    descEn: "Sunrise boat ride in Varanasi, Kashi Vishwanath darshan, Triveni Sangam in Prayagraj, and Sri Ram Janmabhoomi in Ayodhya.",
+    ptsHi: "एयरपोर्ट/स्टेशन पिकअप और सत्यापित होटल, मंदिर दर्शन व ऐतिहासिक वॉक, परिवार व छोटे समूहों हेतु कस्टम प्लान",
+    ptsEn: "Airport/Station Transfers & Verified Hotels, Guided Temple Heritage Walks, Customizable for Solo Seekers & Groups",
+  },
+  {
+    id: "t3",
+    durHi: "4 दिन / 3 रात • भक्ति मार्ग",
+    durEn: "4 DAYS / 3 NIGHTS • BHAKTI TRAIL",
+    titleHi: "मथुरा – वृंदावन – गोवर्धन भक्ति यात्रा",
+    titleEn: "Mathura, Vrindavan & Govardhan Bhakti Retreat",
+    img: "/images/tour-vrindavan.png",
+    descHi: "बांके बिहारी दर्शन, यमुना आरती, गोवर्धन परिक्रमा और ब्रज की दिव्य भक्ति संस्कृति का अनुभव।",
+    descEn: "Immerse in the devotional heritage of Braj, temple kirtans, Yamuna Aarti, and guided Govardhan parikrama.",
+    ptsHi: "संध्या भजन-कीर्तन व सत्संग सहभागिता, दिल्ली एयरपोर्ट से सीधी कार सुविधा, सुरक्षित एवं पारिवारिक आतिथ्य",
+    ptsEn: "Evening Kirtan & Satsang Sessions, Direct Private Transfer from New Delhi Airport, Safe & Respectful Hospitality",
+  },
+];
+
+export default function HomePage() {
+  const [lang, setLang] = useState<"hi" | "en">("hi");
+  const [articles, setArticles] = useState<Article[]>(DEFAULT_ARTICLES);
+  const [tours, setTours] = useState<TourItem[]>(DEFAULT_TOURS);
+  const [activeArticle, setActiveArticle] = useState<Article | null>(null);
+  const [selectedCat, setSelectedCat] = useState<string>("all");
+  const [shopCat, setShopCat] = useState<string>("all");
+  const [gangaSize, setGangaSize] = useState<string>("2L");
+  const [bhaktiOn, setBhaktiOn] = useState(false);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const droneOscRef = useRef<OscillatorNode | null>(null);
+  const gainRef = useRef<GainNode | null>(null);
+
+  function toggleBhaktiAudio() {
+    if (!bhaktiOn) {
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const ctx = new AudioCtx();
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.06, ctx.currentTime);
+        masterGain.connect(ctx.destination);
+
+        // Soft temple bell chime (one-shot)
+        const bell = ctx.createOscillator();
+        const bellGain = ctx.createGain();
+        bell.type = "sine";
+        bell.frequency.setValueAtTime(528, ctx.currentTime); // 528Hz soothing tone
+        bellGain.gain.setValueAtTime(0.35, ctx.currentTime);
+        bellGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2.8);
+        bell.connect(bellGain);
+        bellGain.connect(masterGain);
+        bell.start();
+        bell.stop(ctx.currentTime + 2.8);
+
+        // Continuous soft Om/Tanpura drone
+        const drone = ctx.createOscillator();
+        drone.type = "triangle";
+        drone.frequency.setValueAtTime(136.1, ctx.currentTime); // Om frequency
+        const droneFilter = ctx.createBiquadFilter();
+        droneFilter.type = "lowpass";
+        droneFilter.frequency.setValueAtTime(280, ctx.currentTime);
+        drone.connect(droneFilter);
+        droneFilter.connect(masterGain);
+        drone.start();
+
+        audioCtxRef.current = ctx;
+        droneOscRef.current = drone;
+        gainRef.current = masterGain;
+        setBhaktiOn(true);
+      } catch (e) {
+        console.error("Audio toggle error:", e);
+      }
+    } else {
+      try {
+        droneOscRef.current?.stop();
+        audioCtxRef.current?.close();
+      } catch {}
+      audioCtxRef.current = null;
+      droneOscRef.current = null;
+      gainRef.current = null;
+      setBhaktiOn(false);
+    }
+  }
+  const [selectedInterest, setSelectedInterest] = useState(isEn ? "Haridwar - Rishikesh Spiritual Tour" : "हरिद्वार - ऋषिकेश आध्यात्मिक यात्रा");
+  const [uName, setUName] = useState("");
+  const [uPhone, setUPhone] = useState("");
+  const [uCity, setUCity] = useState("");
+  const [uNotes, setUNotes] = useState("");
+
+  useEffect(() => {
+    async function loadLiveContent() {
+      try {
+        const artSnap = await getDocs(query(collection(db, "articles"), where("status", "==", "published")));
+        const liveArts = artSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Article, "id">) }));
+        if (liveArts.length > 0) {
+          setArticles([...liveArts, ...DEFAULT_ARTICLES]);
+        }
+      } catch {}
+
+      try {
+        const tourSnap = await getDocs(collection(db, "tours"));
+        const liveTours = tourSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<TourItem, "id">) }));
+        if (liveTours.length > 0) {
+          setTours([...liveTours, ...DEFAULT_TOURS]);
+        }
+      } catch {}
+    }
+    loadLiveContent();
+  }, []);
+
+  function sendInquiry(e: React.FormEvent) {
+    e.preventDefault();
+    const msg =
+      `*Namaste | Divya Gyaan Ganga Inquiry*%0A%0A` +
+      `👤 *Name:* ${uName}%0A` +
+      `📞 *Contact:* ${uPhone}%0A` +
+      `🌍 *City/Country:* ${uCity}%0A` +
+      `🕉️ *Interest:* ${selectedInterest}%0A` +
+      `📝 *Details:* ${uNotes || "N/A"}`;
+    window.open(`https://wa.me/919120329548?text=${msg}`, "_blank");
+  }
+
+  const isEn = lang === "en";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="min-h-screen bg-[#FAF6EE] text-[#1E1714]">
+      {/* Top Strip */}
+      <div className="bg-[#120A08] text-[#E8DFD3] text-xs px-6 py-2 border-b border-[#C28E36]/40">
+        <div className="max-w-7xl mx-auto flex justify-between items-center flex-wrap gap-2">
+          <span className="text-[#F3D599] text-sm">॥ असतो मा सद्गमय • तमसो मा ज्योतिर्गमय ॥</span>
+          <div className="inline-flex bg-white/10 border border-[#F3D599]/40 rounded-full p-0.5">
+            <button
+              onClick={() => setLang("hi")}
+              className={`px-3 py-0.5 rounded-full text-xs font-semibold ${
+                !isEn ? "bg-[#C84B1C] text-white" : "text-[#D6C9B8]"
+              }`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              हिंदी
+            </button>
+            <button
+              onClick={() => setLang("en")}
+              className={`px-3 py-0.5 rounded-full text-xs font-semibold ${
+                isEn ? "bg-[#C84B1C] text-white" : "text-[#D6C9B8]"
+              }`}
             >
-              Learning
-            </a>{" "}
-            center.
+              English
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Header */}
+      <header className="sticky top-0 z-40 bg-[#FAF6EE]/95 backdrop-blur border-b border-[#C28E36]/35">
+        <div className="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center">
+          <a href="#" className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-full bg-[#160E0C] border border-[#C28E36] text-[#F3D599] flex items-center justify-center text-xl">
+              ॐ
+            </div>
+            <div>
+              <h1 className="text-xl text-[#160E0C] leading-tight">दिव्य ज्ञान गंगा</h1>
+              <span className="text-[11px] tracking-[2.2px] uppercase text-[#C84B1C] font-bold block">
+                DIVYA GYAAN GANGA
+              </span>
+            </div>
+          </a>
+
+          <nav className="hidden md:flex gap-7 text-sm font-semibold text-[#1E1714]">
+            <a href="#articles" className="hover:text-[#C84B1C]">
+              {isEn ? "Articles & Guides" : "धार्मिक लेख एवं गाइड"}
+            </a>
+            <a href="#shop" className="hover:text-[#F3D599] transition">{isEn ? "Pujan Store" : "पूजन स्टोर"}</a>
+            <a href="#tours" className="hover:text-[#C84B1C]">
+              {isEn ? "Sacred India Tours" : "आध्यात्मिक भारत यात्रा"}
+            </a>
+            <a href="#inquiry" className="hover:text-[#C84B1C]">
+              {isEn ? "Vedic Seva & Inquiry" : "वैदिक सेवा एवं संपर्क"}
+            </a>
+          </nav>
+
+          <a
+            href="#inquiry"
+            className="px-4 py-2 rounded-md bg-[#160E0C] hover:bg-[#C84B1C] text-[#FAF6EE] text-xs font-semibold border border-[#C28E36] transition"
+          >
+            {isEn ? "Plan Your Journey" : "यात्रा / संपर्क"}
+          </a>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section
+        className="relative text-[#FFFDF9] py-20 px-6 border-b-2 border-[#C28E36] bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(18,10,8,0.92) 0%, rgba(18,10,8,0.72) 50%, rgba(18,10,8,0.32) 100%), url('/images/hero-ganga-aarti.png')",
+        }}
+      >
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#120A08]/70 border border-[#F3D599]/50 text-[#F3D599] text-xs font-bold tracking-widest uppercase mb-5">
+              {isEn
+                ? "SANATAN HERITAGE • VEDIC WISDOM • SACRED PILGRIMAGE"
+                : "सनातन संस्कृति • वैदिक दर्शन • पावन तीर्थ"}
+            </span>
+            <h2 className="text-4xl sm:text-5xl leading-tight mb-5">
+              {isEn ? (
+                <>
+                  The Eternal Stream of Sanatan Dharma: From <span className="text-[#F3D599]">Vedic Wisdom</span> to
+                  Sacred Pilgrimage
+                </>
+              ) : (
+                <>
+                  सनातन धर्म की अविरल धारा: <span className="text-[#F3D599]">वैदिक ज्ञान</span> से पावन तीर्थ यात्रा तक
+                </>
+              )}
+            </h2>
+            <p className="text-[#F2E6D5] text-base sm:text-lg mb-8 max-w-2xl">
+              {isEn
+                ? "Discover timeless philosophy of the Vedas, authentic histories of India's ancient pilgrimage centers, and guided spiritual journeys across Kashi, Haridwar, Rishikesh, and Ayodhya."
+                : "वेद-उपनिषदों के कालातीत सिद्धांत, भारत के प्राचीन तीर्थ स्थलों का प्रामाणिक इतिहास, और विश्व भर के जिज्ञासु साधकों के लिए काशी, हरिद्वार, ऋषिकेश व अयोध्या की आध्यात्मिक यात्रा।"}
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <a
+                href="#articles"
+                className="px-6 py-3 rounded-md bg-[#C84B1C] hover:bg-[#A63A11] text-white font-bold text-sm border border-[#F3D599]/40"
+              >
+                {isEn ? "Explore Articles" : "सनातन लेख पढ़ें"}
+              </a>
+              <a
+                href="#tours"
+                className="px-6 py-3 rounded-md bg-[#120A08]/60 hover:bg-white/10 text-[#F3D599] font-semibold text-sm border border-[#F3D599]/60"
+              >
+                {isEn ? "Sacred India Tours" : "तीर्थ यात्रा पैकेज देखें"}
+              </a>
+            </div>
+          </div>
+
+          <aside className="lg:col-span-5 bg-[#160E0C]/85 backdrop-blur border border-[#F3D599]/45 rounded-t-[130px] rounded-b-2xl p-8 shadow-2xl">
+            <div className="text-center pb-3 mb-4 border-b border-[#F3D599]/25 text-xs tracking-widest uppercase text-[#F3D599] font-bold">
+              {isEn ? "❖ FEATURED EDITORIAL READS ❖" : "❖ विशेष संपादकीय पाठ ❖"}
+            </div>
+            <div className="space-y-4">
+              {articles.slice(0, 3).map((art) => (
+                <div
+                  key={art.id}
+                  onClick={() => window.location.href = `/articles/${art.id}`}
+                  className="pb-3 border-b border-white/10 last:border-none cursor-pointer group"
+                >
+                  <span className="text-[11px] font-bold text-[#FF9E6D] uppercase">
+                    {isEn ? art.catEn : art.catHi}
+                  </span>
+                  <h4 className="text-base text-white group-hover:text-[#F3D599] transition mt-0.5">
+                    {isEn ? art.titleEn : art.titleHi}
+                  </h4>
+                </div>
+              ))}
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* Articles Section */}
+      {/* Daily Engagement Strip: Panchang & Shloka */}
+      <section id="daily-panchang-strip" className="bg-[#160E0C] text-[#FAF6EE] border-y border-[#C28E36]/60">
+        <div className="max-w-7xl mx-auto px-6 py-5 grid md:grid-cols-12 gap-5 items-center">
+          <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-[#C28E36]/30 pb-3 md:pb-0 md:pr-5">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#E6BE6C] font-semibold">
+              {!isEn ? "आज का पावन पंचांग" : "TODAY’S SACRED PANCHANG"}
+            </p>
+            <p className="text-sm font-semibold mt-1 text-[#FFFDF9]">
+              {new Date().toLocaleDateString(!isEn ? "hi-IN" : "en-IN", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </p>
+            <p className="text-xs text-[#CFC3B4] mt-0.5">
+              {!isEn
+                ? "मार्गशीर्ष • ब्रह्म मुहूर्त प्रातः 5:15 | अभिजीत 11:55–12:37"
+                : "Haridwar Standard • Brahma Muhurta 5:15 AM | Abhijit 11:55–12:37"}
+            </p>
+          </div>
+
+          <div className="md:col-span-6">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#E6BE6C] font-semibold">
+              {!isEn ? "आज का दिव्य श्लोक (श्रीमद्भगवद्गीता)" : "DAILY SHLOKA (BHAGAVAD GITA)"}
+            </p>
+            <p className="text-sm sm:text-base font-serif text-[#F3D599] mt-1">
+              ॥ कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ॥
+            </p>
+            <p className="text-xs text-[#E8DFD1] mt-0.5">
+              {!isEn
+                ? "आपका अधिकार केवल कर्म करने में है, फल की चिंता में नहीं।"
+                : "You have a right to perform your prescribed duties, never to the fruits thereof."}
+            </p>
+          </div>
+
+          <div className="md:col-span-2 flex md:justify-end">
+            <a
+              href="https://wa.me/?text=%E0%A5%A5%20%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A5%87%E0%A4%B5%E0%A4%BE%E0%A4%A7%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%AE%E0%A4%BE%20%E0%A4%AB%E0%A4%B2%E0%A5%87%E0%A4%B7%E0%A5%81%20%E0%A4%95%E0%A4%A6%E0%A4%BE%E0%A4%9A%E0%A4%A8%20%E0%A5%A5%20-%20Divya%20Gyaan%20Ganga"
+              target="_blank"
+              rel="noreferrer"
+              className="px-4 py-2 rounded-full border border-[#C28E36] text-[#F3D599] hover:bg-[#C28E36] hover:text-[#160E0C] transition text-xs font-bold whitespace-nowrap"
+            >
+              {!isEn ? "WhatsApp शेयर" : "Share Shloka"}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="articles" className="max-w-7xl mx-auto px-6 py-16">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="text-xs font-bold tracking-widest uppercase text-[#C84B1C]">
+            {isEn ? "LATEST ESSAYS & GUIDES" : "ताज़ा लेख व तीर्थ गाइड"}
+          </span>
+          <h3 className="text-3xl sm:text-4xl text-[#160E0C] mt-1 font-serif">
+            {isEn ? "Sanatan Essays & Pilgrimage Guides" : "धार्मिक ज्ञान एवं सांस्कृतिक लेख"}
+          </h3>
+          <div className="flex items-center justify-center gap-3 mt-3 text-[#C28E36] text-xs">
+            <span className="h-px w-12 bg-[#C28E36]/50" />
+            <span>ॐ</span>
+            <span className="h-px w-12 bg-[#C28E36]/50" />
+          </div>
+        </div>
+
+        {/* Category Filter Pills */}
+        {(() => {
+          const cats = Array.from(
+            new Map(
+              articles.map((a) => [isEn ? a.catEn : a.catHi, isEn ? a.catEn : a.catHi])
+            ).values()
+          );
+          const filtered =
+            selectedCat === "all"
+              ? articles
+              : articles.filter((a) => (isEn ? a.catEn : a.catHi) === selectedCat);
+          const featured = filtered[0];
+          const sideList = filtered.slice(1, 4);
+          const rest = filtered.slice(4);
+
+          return (
+            <>
+              <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+                <button
+                  onClick={() => setSelectedCat("all")}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold border transition ${
+                    selectedCat === "all"
+                      ? "bg-[#160E0C] text-[#F3D599] border-[#160E0C]"
+                      : "bg-[#FFFDF9] text-[#5A4D45] border-[#C28E36]/40 hover:border-[#C28E36]"
+                  }`}
+                >
+                  {isEn ? "All Essays" : "सभी लेख"}
+                </button>
+                {cats.map((c) => (
+                  <button
+                    key={c}
+                    onClick={() => setSelectedCat(c)}
+                    className={`px-4 py-1.5 rounded-full text-xs font-bold border transition ${
+                      selectedCat === c
+                        ? "bg-[#160E0C] text-[#F3D599] border-[#160E0C]"
+                        : "bg-[#FFFDF9] text-[#5A4D45] border-[#C28E36]/40 hover:border-[#C28E36]"
+                    }`}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+
+              {/* Magazine Style: 1 Big Featured + Stacked Side List */}
+              {featured && (
+                <div className="grid lg:grid-cols-12 gap-7 items-stretch">
+                  {/* Left: Featured Hero Article */}
+                  <article
+                    onClick={() => window.location.href = `/articles/${featured.id}`}
+                    className="lg:col-span-7 bg-[#FFFDF9] border border-[#C28E36]/45 rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:shadow-md transition group"
+                  >
+                    <div className="relative overflow-hidden">
+                      <img
+                        src={featured.cover}
+                        alt={isEn ? featured.titleEn : featured.titleHi}
+                        className="w-full h-72 sm:h-80 object-cover group-hover:scale-[1.02] transition duration-500 border-b-2 border-[#C28E36]"
+                      />
+                      <span className="absolute top-4 left-4 bg-[#160E0C]/90 text-[#F3D599] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-[#C28E36]/60">
+                        {isEn ? "Featured" : "प्रमुख लेख"}
+                      </span>
+                    </div>
+                    <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
+                      <div>
+                        <div className="text-xs font-bold text-[#C84B1C] uppercase mb-2">
+                          {isEn ? featured.catEn : featured.catHi}
+                        </div>
+                        <h4 className="text-2xl sm:text-3xl font-serif text-[#160E0C] mb-3 leading-snug group-hover:text-[#C84B1C] transition">
+                          {isEn ? featured.titleEn : featured.titleHi}
+                        </h4>
+                        <p className="text-sm text-[#5A4D45] line-clamp-3 leading-relaxed">
+                          {isEn ? featured.bodyEn : featured.bodyHi}
+                        </p>
+                      </div>
+                      <div className="mt-5 text-sm font-bold text-[#C84B1C]">
+                        {isEn ? "Read Full Essay →" : "पूरा लेख पढ़ें →"}
+                      </div>
+                    </div>
+                  </article>
+
+                  {/* Right: 3 Stacked Compact Cards (No awkward empty gap!) */}
+                  <div className="lg:col-span-5 flex flex-col gap-4 justify-between">
+                    {sideList.map((art) => (
+                      <article
+                        key={art.id}
+                        onClick={() => window.location.href = `/articles/${art.id}`}
+                        className="flex gap-4 bg-[#FFFDF9] border border-[#C28E36]/35 rounded-2xl p-3.5 cursor-pointer hover:border-[#C28E36] hover:shadow-sm transition group flex-1"
+                      >
+                        <img
+                          src={art.cover}
+                          alt={isEn ? art.titleEn : art.titleHi}
+                          className="w-28 sm:w-32 h-28 object-cover rounded-xl shrink-0 border border-[#C28E36]/30"
+                        />
+                        <div className="flex flex-col justify-between py-0.5">
+                          <div>
+                            <div className="text-[11px] font-bold text-[#C84B1C] uppercase mb-1">
+                              {isEn ? art.catEn : art.catHi}
+                            </div>
+                            <h4 className="text-base font-semibold text-[#160E0C] line-clamp-2 leading-snug group-hover:text-[#C84B1C] transition">
+                              {isEn ? art.titleEn : art.titleHi}
+                            </h4>
+                            <p className="text-xs text-[#5A4D45] line-clamp-2 mt-1">
+                              {isEn ? art.bodyEn : art.bodyHi}
+                            </p>
+                          </div>
+                          <span className="text-xs font-bold text-[#C84B1C] mt-1">
+                            {isEn ? "Read →" : "पढ़ें →"}
+                          </span>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Remaining Articles (5th onwards) in Clean 3-Column Grid */}
+              {rest.length > 0 && (
+                <div className={`grid gap-7 mt-8 ${rest.length === 1 ? "grid-cols-1 max-w-3xl mx-auto" : rest.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+                  {rest.map((art) => (
+                    <article
+                      key={art.id}
+                      onClick={() => window.location.href = `/articles/${art.id}`}
+                      className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition shadow-sm cursor-pointer"
+                    >
+                      <div>
+                        <img
+                          src={art.cover}
+                          alt={isEn ? art.titleEn : art.titleHi}
+                          className="w-full h-52 object-cover border-b-2 border-[#C28E36]"
+                        />
+                        <div className="p-6">
+                          <div className="text-xs font-bold text-[#C84B1C] uppercase mb-2">
+                            {isEn ? art.catEn : art.catHi}
+                          </div>
+                          <h4 className="text-xl text-[#160E0C] mb-3 leading-snug">
+                            {isEn ? art.titleEn : art.titleHi}
+                          </h4>
+                          <p className="text-sm text-[#5A4D45] line-clamp-3">
+                            {isEn ? art.bodyEn : art.bodyHi}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="px-6 pb-6">
+                        <span className="text-sm font-bold text-[#C84B1C]">
+                          {isEn ? "Read Full Essay →" : "पूरा लेख पढ़ें →"}
+                        </span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </>
+          );
+        })()}
+      </section>
+
+      {/* Sacred Tours Section */}
+      <section id="tours" className="bg-[#160E0C] text-[#FAF6EE] py-16 px-6 border-y-2 border-[#C28E36]">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-bold tracking-widest uppercase text-[#F3D599]">
+              {isEn ? "CURATED SPIRITUAL JOURNEYS" : "अंतरराष्ट्रीय एवं भारतीय तीर्थ पर्यटन"}
+            </span>
+            <h3 className="text-3xl sm:text-4xl text-white mt-1">
+              {isEn ? "Sacred India Spiritual & Heritage Tours" : "पावन भारत आध्यात्मिक यात्रा"}
+            </h3>
+            <div id="tours-om-divider" className="flex items-center justify-center gap-3 mt-4 text-[#F3D599] text-xs">
+              <span className="h-px w-12 bg-[#F3D599]/40" />
+              <span>ॐ</span>
+              <span className="h-px w-12 bg-[#F3D599]/40" />
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {tours.map((t) => (
+              <div
+                key={t.id}
+                className="bg-white/5 border border-[#F3D599]/40 hover:border-[#F3D599] rounded-t-[110px] rounded-b-2xl overflow-hidden flex flex-col justify-between transition duration-300 group shadow-lg"
+              >
+                <div>
+                  <img
+                    src={t.img}
+                    alt={isEn ? t.titleEn : t.titleHi}
+                    className="w-full h-56 object-cover border-b-2 border-[#C28E36] group-hover:scale-[1.03] transition duration-500"
+                  />
+                  <div className="p-6">
+                    <span className="inline-block px-3 py-1 rounded-full bg-[#C84B1C]/30 border border-[#C84B1C] text-[#FFAE8A] text-xs font-bold mb-3">
+                      {isEn ? t.durEn : t.durHi}
+                    </span>
+                    <h4 className="text-2xl text-[#F3D599] mb-2">{isEn ? t.titleEn : t.titleHi}</h4>
+                    <p className="text-sm text-[#D8CEC0] mb-4">{isEn ? t.descEn : t.descHi}</p>
+                    <ul className="space-y-1.5 text-xs text-[#FAF6EE]">
+                      {(isEn ? t.ptsEn : t.ptsHi)
+                        .split(",")
+                        .map((pt, i) => (
+                          <li key={i}>• {pt.trim()}</li>
+                        ))}
+                    </ul>
+                  </div>
+                </div>
+                <div className="px-6 pb-6">
+                  <a
+                    href="#inquiry"
+                    onClick={() => setSelectedInterest(t.titleEn)}
+                    className="block text-center w-full py-3 rounded-lg bg-[#C84B1C] hover:bg-[#A63A11] text-white font-semibold text-sm transition"
+                  >
+                    {isEn ? "Request Itinerary & Pricing" : "यात्रा कार्यक्रम व शुल्क पूछें"}
+                  </a>
+                  <p className="text-center text-[11px] text-[#F3D599]/80 mt-2.5">
+                    {isEn ? "Custom family & senior-citizen friendly plans" : "परिवार व वरिष्ठ नागरिकों के लिए अनुकूलित व्यवस्था"}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Inquiry Form */}
+      {/* Divya Pujan Store (#shop) */}
+      <section id="shop" className="max-w-7xl mx-auto px-6 py-16">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="text-xs font-bold tracking-widest uppercase text-[#C84B1C]">
+            {isEn ? "DIVYA PRASAD & PUJAN STORE" : "दिव्य प्रसाद एवं पूजन स्टोर"}
+          </span>
+          <h3 className="text-3xl sm:text-4xl text-[#160E0C] mt-1 font-serif">
+            {isEn ? "Sacred Essentials Delivered to Your Home" : "पवित्र गंगाजल, रुद्राक्ष एवं सिद्ध यंत्र"}
+          </h3>
+          <div className="flex items-center justify-center gap-3 mt-3 text-[#C28E36] text-xs">
+            <span className="h-px w-12 bg-[#C28E36]/50" />
+            <span>ॐ</span>
+            <span className="h-px w-12 bg-[#C28E36]/50" />
+          </div>
+          <p className="text-xs sm:text-sm text-[#5A4D45] mt-3">
+            {isEn
+              ? "Authentic, energized spiritual items sourced directly from Haridwar. Order directly on WhatsApp."
+              : "हरिद्वार से सीधी डिलीवरी — शुद्ध, प्रमाणित एवं अभिमंत्रित पूजन सामग्री सीधे WhatsApp पर ऑर्डर करें।"}
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {(() => {
+          const shopItems = [
+            {
+              id: "gangajal-2l",
+              emoji: "💧", img: "/shop/gangajal.png", grad: "from-[#0F3D5E] via-[#1B5E7A] to-[#0B2436]",
+              cat: "gangajal",
+              catHi: "गंगाजल",
+              catEn: "Gangajal",
+              badgeHi: "हर की पौड़ी, हरिद्वार",
+              badgeEn: "Har Ki Pauri Origin",
+              nameHi: "शुद्ध हरिद्वार गंगाजल (हर की पौड़ी)",
+              nameEn: "Original Haridwar Gangajal (Har Ki Pauri)",
+              descHi: "बिना किसी मिलावट के सीधे हर की पौड़ी से भरा गया पवित्र गंगाजल — गृह प्रवेश व नित्य पूजा हेतु।",
+              descEn: "Untouched, pure holy water filled directly from Har Ki Pauri for daily rituals & ceremonies.",
+              price: "₹199",
+              mrp: "₹299",
+            },
+            {
+              id: "rudraksha-mala",
+              emoji: "📿", img: "/shop/rudraksha-5mukhi.png", grad: "from-[#3E1F14] via-[#6B341E] to-[#1F0F0A]",
+              cat: "rudraksha",
+              catHi: "रुद्राक्ष व माला",
+              catEn: "Rudraksha",
+              badgeHi: "लैब सर्टिफ़ाइड",
+              badgeEn: "Lab Certified",
+              nameHi: "5 मुखी नेपाली रुद्राक्ष माला (108+1 दाने)",
+              nameEn: "Original Nepali 5 Mukhi Rudraksha Mala",
+              descHi: "दैनिक जप, ध्यान और मानसिक शांति के लिए प्राकृतिक व बिना कोटिंग वाली नेपाली रुद्राक्ष माला।",
+              descEn: "Natural, untreated 108+1 beads mala from Nepal for daily japa, meditation & wearing.",
+              price: "₹1,199",
+              mrp: "₹1,799",
+            },
+            {
+              id: "shree-yantra",
+              emoji: "✡️", img: "/shop/shree-yantra.png", grad: "from-[#5A3E0E] via-[#8F6518] to-[#2B1D06]",
+              cat: "yantra",
+              catHi: "सिद्ध यंत्र",
+              catEn: "Siddh Yantra",
+              badgeHi: "अभिमंत्रित",
+              badgeEn: "Energized",
+              nameHi: "ताँबा-पीतल श्री यंत्र (3×3 इंच)",
+              nameEn: "Copper & Brass Shree Yantra (3×3 in)",
+              descHi: "धन-समृद्धि, व्यापार वृद्धि और वास्तु दोष निवारण के लिए घर या ऑफिस के मंदिर हेतु।",
+              descEn: "Sacred geometry yantra for prosperity, positive energy, and Vastu harmony.",
+              price: "₹299",
+              mrp: "₹499",
+            },
+            {
+              id: "hanuman-yantra",
+              emoji: "🚩", img: "/shop/hanuman-yantra.png", grad: "from-[#6E210C] via-[#9E3416] to-[#2F0D05]",
+              cat: "yantra",
+              catHi: "सिद्ध यंत्र",
+              catEn: "Siddh Yantra",
+              badgeHi: "अभिमंत्रित",
+              badgeEn: "Energized",
+              nameHi: "पंचमुखी हनुमान यंत्र (ताँबा प्लेट)",
+              nameEn: "Panchmukhi Hanuman Yantra (Copper)",
+              descHi: "साहस, सुरक्षा और नकारात्मक ऊर्जा से बचाव के लिए शुद्ध ताँबे में निर्मित वैदिक यंत्र।",
+              descEn: "Pure copper Vedic yantra crafted for strength, courage, and protection.",
+              price: "₹599",
+              mrp: "₹899",
+            },
+            {
+              id: "puja-thali",
+              emoji: "🪔", img: "/shop/puja-thali.png", grad: "from-[#4A320C] via-[#7A5314] to-[#241805]",
+              cat: "samagri",
+              catHi: "पूजन सामग्री व थाली",
+              catEn: "Puja Samagri",
+              badgeHi: "प्रीमियम सेट",
+              badgeEn: "Premium Set",
+              nameHi: "शुद्ध पीतल पूजा थाली सेट (दीया व कटोरी सहित)",
+              nameEn: "Pure Brass Puja Thali Set with Diya",
+              descHi: "हल्दी-कुमकुम कटोरी, अगरबत्ती स्टैंड और दीये के साथ — गृह प्रवेश व उपहार के लिए उत्तम।",
+              descEn: "Complete brass thali with haldi-kumkum bowls, incense stand & diya. Ideal for gifting.",
+              price: "₹1,155",
+              mrp: "₹1,599",
+            },
+            {
+              id: "rudraksha-8mukhi",
+              emoji: "🕉️", img: "/shop/rudraksha-8mukhi.png", grad: "from-[#2D1B2E] via-[#54324E] to-[#160D17]",
+              cat: "rudraksha",
+              catHi: "रुद्राक्ष व माला",
+              catEn: "Rudraksha",
+              badgeHi: "श्री गणेश कृपा",
+              badgeEn: "Blessed",
+              nameHi: "8 मुखी नेपाली रुद्राक्ष माला (108+1 दाने)",
+              nameEn: "Nepali 8 Mukhi Rudraksha Mala",
+              descHi: "विघ्न-बाधाओं को दूर करने और कार्यों में स्थिरता व सफलता के लिए विशेष नेपाली माला।",
+              descEn: "Traditionally associated with Lord Ganesha for removing obstacles and gaining stability.",
+              price: "₹1,499",
+              mrp: "₹2,199",
+            },
+          ];
+
+          const shopTabs = [
+            { id: "all", hi: "सभी उत्पाद", en: "All Items" },
+            { id: "gangajal", hi: "गंगाजल", en: "Gangajal" },
+            { id: "rudraksha", hi: "रुद्राक्ष व माला", en: "Rudraksha" },
+            { id: "yantra", hi: "सिद्ध यंत्र", en: "Siddh Yantra" },
+            { id: "samagri", hi: "पूजन सामग्री व थाली", en: "Puja Thali" },
+          ];
+
+          const visible = shopCat === "all" ? shopItems : shopItems.filter((i) => i.cat === shopCat);
+
+          return (
+            <>
+              <div className="max-w-xl mx-auto mb-6 px-4 py-2 rounded-full bg-[#160E0C] border border-[#C28E36] text-center shadow-sm">
+                <p className="text-xs font-bold text-[#F3D599]">
+                  {isEn
+                    ? "🚚 Free Delivery across India on orders of ₹999+ (Below ₹999: shipping as per pincode)"
+                    : "🚚 ₹999+ के ऑर्डर पर भारत भर में फ्री डिलीवरी • ₹999 से कम पर शुल्क पिनकोड के अनुसार"}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+                {shopTabs.map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setShopCat(tab.id)}
+                    className={`px-4 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
+                      shopCat === tab.id
+                        ? "bg-[#160E0C] text-[#F3D599] border-[#160E0C]"
+                        : "bg-[#FFFDF9] text-[#5A4D45] border-[#C28E36]/40 hover:border-[#C28E36]"
+                    }`}
+                  >
+                    {isEn ? tab.en : tab.hi}
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {visible.map((item) => {
+                  const isGanga = item.id === "gangajal-2l";
+                  const gangaSizes = [
+                    { key: "500ml", hi: "500 ml", en: "500 ml", price: "₹99", mrp: "₹149" },
+                    { key: "1L", hi: "1 लीटर", en: "1 Ltr", price: "₹149", mrp: "₹219" },
+                    { key: "2L", hi: "2 लीटर", en: "2 Ltr", price: "₹249", mrp: "₹349" },
+                    { key: "5L", hi: "5 लीटर", en: "5 Ltr", price: "₹549", mrp: "₹749" },
+                  ];
+                  const activeGanga = isGanga ? (gangaSizes.find((s) => s.key === gangaSize) || gangaSizes[2]) : null;
+                  const displayPrice = activeGanga ? activeGanga.price : item.price;
+                  const displayMrp = activeGanga ? activeGanga.mrp : item.mrp;
+                  const waItemName = activeGanga ? `${item.nameHi} - ${activeGanga.hi}` : item.nameHi;
+                  const waText = encodeURIComponent(
+                    `नमस्ते! मुझे दिव्य ज्ञान गंगा स्टोर से "${waItemName}" (${displayPrice}) ऑर्डर करना है। कृपया उपलब्धता व डिलीवरी जानकारी दें।`
+                  );
+                  return (
+                    <div
+                      key={item.id}
+                      className="bg-[#FFFDF9] border border-[#C28E36]/45 rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-[#C28E36] transition duration-300 group"
+                    >
+                      <div>
+                        {/* Visual Product Frame (Ready for real photos) */}
+                        <div className={`relative h-44 w-full bg-gradient-to-br ${item.grad} flex items-center justify-center overflow-hidden border-b-2 border-[#C28E36]/60`}>
+                          {item.img ? (
+                            <img src={item.img} alt={isEn ? item.nameEn : item.nameHi} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                          ) : (
+                            <>
+                              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(243,213,153,0.18)_0%,_transparent_68%)]" />
+                              <div className="w-24 h-24 rounded-full border border-[#F3D599]/35 bg-white/5 backdrop-blur-[1px] flex items-center justify-center shadow-inner group-hover:scale-110 transition duration-500">
+                                <span className="text-5xl drop-shadow-md">{item.emoji}</span>
+                              </div>
+                            </>
+                          )}
+                          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#160E0C]/85 backdrop-blur text-[#F3D599] text-[10px] font-bold uppercase tracking-wider border border-[#C28E36]/50">
+                            {isEn ? item.catEn : item.catHi}
+                          </span>
+                          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#FAF6EE]/95 text-[#160E0C] text-[10px] font-bold shadow-sm">
+                            {isEn ? item.badgeEn : item.badgeHi}
+                          </span>
+                        </div>
+                        <div className="p-5 pb-0">
+                        <h4 className="text-lg font-serif font-bold text-[#160E0C] leading-snug">
+                          {isEn ? item.nameEn : item.nameHi}
+                        </h4>
+                        <p className="text-xs text-[#5A4D45] mt-2 leading-relaxed">
+                          {isEn ? item.descEn : item.descHi}
+                        </p>
+                        {isGanga && (
+                          <div className="flex flex-wrap gap-2 mt-3.5">
+                            {gangaSizes.map((s) => (
+                              <button
+                                key={s.key}
+                                type="button"
+                                onClick={() => setGangaSize(s.key)}
+                                className={`px-3 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer ${
+                                  gangaSize === s.key
+                                    ? "bg-[#160E0C] text-[#F3D599] border-[#160E0C]"
+                                    : "bg-white text-[#5A4D45] border-[#C28E36]/40 hover:border-[#C28E36]"
+                                }`}
+                              >
+                                {isEn ? s.en : s.hi}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      </div>
+                      <div className="p-5 pt-4 mt-4 border-t border-[#C28E36]/25 flex items-center justify-between gap-3">
+                        <div>
+                          <span className="text-xl font-bold text-[#160E0C]">{displayPrice}</span>
+                          <span className="text-xs text-[#8C7B6B] line-through ml-2">{displayMrp}</span>
+                          <p className="text-[10px] text-[#8C7B6B] mt-0.5">
+                            {isEn ? "+ Shipping as per pincode" : "+ डिलीवरी शुल्क पिनकोड के अनुसार"}
+                          </p>
+                        </div>
+                        <a
+                          href={`https://wa.me/919120329548?text=${waText}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="px-4 py-2 rounded-full bg-[#C84B1C] hover:bg-[#A63A11] text-white text-xs font-bold transition whitespace-nowrap"
+                        >
+                          {isEn ? "Order on WhatsApp →" : "WhatsApp ऑर्डर →"}
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          );
+        })()}
+      </section>
+
+      {/* Trust Signals & Pilgrim Testimonials */}
+      <section id="trust-signals-section" className="max-w-7xl mx-auto px-6 pt-12 pb-6">
+        <div className="grid sm:grid-cols-3 gap-5 mb-12">
+          <div className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl p-6 text-center shadow-sm">
+            <p className="text-2xl sm:text-3xl font-serif font-bold text-[#C84B1C]">500+</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#160E0C] mt-1">
+              {isEn ? "Trusted Devotees & Pilgrims" : "श्रद्धालुओं का अटूट भरोसा"}
+            </p>
+          </div>
+          <div className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl p-6 text-center shadow-sm">
+            <p className="text-2xl sm:text-3xl font-serif font-bold text-[#C84B1C]">100%</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#160E0C] mt-1">
+              {isEn ? "Authentic Vedic Research" : "प्रमाणिक वैदिक विद्वानों द्वारा शोध"}
+            </p>
+          </div>
+          <div className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl p-6 text-center shadow-sm">
+            <p className="text-2xl sm:text-3xl font-serif font-bold text-[#C84B1C]">7 AM – 10 PM</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#160E0C] mt-1">
+              {isEn ? "Sacred Yatra Guidance" : "तीर्थ यात्रा मार्गदर्शन एवं सेवा"}
+            </p>
+          </div>
         </div>
-      </main>
+
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="text-xs font-bold tracking-widest uppercase text-[#C84B1C]">
+            {isEn ? "DEVOTEE EXPERIENCES" : "श्रद्धालुओं के अनुभव"}
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-serif text-[#160E0C] mt-1">
+            {isEn ? "Words from Our Spiritual Community" : "यात्रियों एवं पाठकों के विचार"}
+          </h3>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            {
+              quoteHi: "“हरिद्वार और काशी यात्रा के दौरान दिव्य ज्ञान गंगा के मार्गदर्शन से हमें दर्शन और पूजन में अद्भुत शांति मिली।”",
+              quoteEn: "“The guidance from Divya Gyaan Ganga made our Haridwar and Kashi pilgrimage truly peaceful and effortless.”",
+              nameHi: "राजेश शर्मा",
+              nameEn: "Rajesh Sharma",
+              cityHi: "लखनऊ",
+              cityEn: "Lucknow",
+            },
+            {
+              quoteHi: "“यहाँ के एकादशी और व्रत से जुड़े लेख बेहद प्रमाणिक और सरल भाषा में होते हैं। मैं रोज़ सुबह श्लोक पढ़ता हूँ।”",
+              quoteEn: "“The essays on Ekadashi and sacred fasts are authentic and easy to understand. I read the daily shloka every morning.”",
+              nameHi: "अनिता वर्मा",
+              nameEn: "Anita Verma",
+              cityHi: "वाराणसी",
+              cityEn: "Varanasi",
+            },
+            {
+              quoteHi: "“परिवार के साथ ऋषिकेश की आध्यात्मिक यात्रा बहुत व्यवस्थित रही। पूरी टीम का व्यवहार अत्यंत विनम्र था।”",
+              quoteEn: "“Our family spiritual trip to Rishikesh was very well organized. The entire team was deeply courteous.”",
+              nameHi: "डॉ. सुरेश तिवारी",
+              nameEn: "Dr. Suresh Tiwari",
+              cityHi: "गोरखपुर",
+              cityEn: "Gorakhpur",
+            },
+          ].map((item, idx) => (
+            <div key={idx} className="bg-[#FFFDF9] border border-[#C28E36]/35 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+              <p className="text-sm text-[#5A4D45] leading-relaxed italic">
+                {isEn ? item.quoteEn : item.quoteHi}
+              </p>
+              <div className="mt-4 pt-3 border-t border-[#C28E36]/25 flex items-center justify-between">
+                <span className="text-sm font-bold text-[#160E0C]">
+                  {isEn ? item.nameEn : item.nameHi}
+                </span>
+                <span className="text-xs text-[#C84B1C] font-semibold">
+                  {isEn ? item.cityEn : item.cityHi}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="inquiry" className="max-w-5xl mx-auto px-6 py-16">
+        <div id="inquiry-contact-strip" className="max-w-5xl mx-auto px-6 mb-6">
+          <div className="grid sm:grid-cols-3 gap-4 bg-[#160E0C] text-[#FAF6EE] border border-[#C28E36]/60 rounded-2xl p-5 shadow-md">
+            <div className="flex items-center gap-3">
+              <span className="text-2xl">📞</span>
+              <div>
+                <p className="text-[11px] text-[#E6BE6C] uppercase font-bold tracking-wider">{isEn ? "Direct WhatsApp" : "सीधा WhatsApp संपर्क"}</p>
+                <a href="https://wa.me/919120329548" target="_blank" rel="noreferrer" className="text-sm font-bold hover:text-[#F3D599] transition">+91 91203 29548</a>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-2xl">🕉️</span>
+              <div>
+                <p className="text-[11px] text-[#E6BE6C] uppercase font-bold tracking-wider">{isEn ? "Assurance" : "विश्वसनीय सेवा"}</p>
+                <p className="text-xs text-[#CFC3B4]">{isEn ? "Certified Prasad & VIP Darshan Support" : "प्रमाणित प्रसाद व सुगम दर्शन सहायता"}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-2xl">⏰</span>
+              <div>
+                <p className="text-[11px] text-[#E6BE6C] uppercase font-bold tracking-wider">{isEn ? "Support Hours" : "सहायता समय"}</p>
+                <p className="text-xs text-[#CFC3B4]">{isEn ? "Daily 7:00 AM – 10:00 PM IST" : "प्रतिदिन सुबह 7 से रात 10 बजे तक"}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="bg-[#FFFDF9] border border-[#C28E36]/45 rounded-2xl p-8 sm:p-10">
+          <h3 className="text-2xl sm:text-3xl text-center text-[#160E0C] mb-6">
+            {isEn
+              ? "Inquire About Spiritual Tours, Vedic Seva or Articles"
+              : "तीर्थ यात्रा, पूजा संकल्प या आध्यात्मिक जिज्ञासा"}
+          </h3>
+
+          <form onSubmit={sendInquiry} className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold mb-1">{isEn ? "Full Name" : "आपका नाम"}</label>
+              <input
+                type="text"
+                value={uName}
+                onChange={(e) => setUName(e.target.value)}
+                required
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#C28E36]/45 bg-[#FAF6EE] text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold mb-1">
+                {isEn ? "WhatsApp / Phone" : "WhatsApp / फोन नंबर"}
+              </label>
+              <input
+                type="tel"
+                value={uPhone}
+                onChange={(e) => setUPhone(e.target.value)}
+                required
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#C28E36]/45 bg-[#FAF6EE] text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold mb-1">{isEn ? "Area of Interest" : "विषय चुनें"}</label>
+              <input
+                type="text"
+                value={selectedInterest}
+                onChange={(e) => setSelectedInterest(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#C28E36]/45 bg-[#FAF6EE] text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold mb-1">{isEn ? "Country / City" : "देश / शहर"}</label>
+              <input
+                type="text"
+                value={uCity}
+                onChange={(e) => setUCity(e.target.value)}
+                required
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#C28E36]/45 bg-[#FAF6EE] text-sm"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-bold mb-1">
+                {isEn ? "Your Message or Preferred Dates" : "आपका संदेश या संभावित तिथि"}
+              </label>
+              <textarea
+                rows={3}
+                value={uNotes}
+                onChange={(e) => setUNotes(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#C28E36]/45 bg-[#FAF6EE] text-sm"
+              />
+            </div>
+            <button
+              type="submit"
+              className="sm:col-span-2 py-3.5 rounded-lg bg-[#160E0C] hover:bg-[#C84B1C] text-[#F3D599] hover:text-white font-bold text-sm border border-[#C28E36] transition"
+            >
+              {isEn ? "Connect Directly on WhatsApp" : "WhatsApp पर संवाद शुरू करें"}
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* Full Article Reader Modal */}
+      {activeArticle && (
+        <div
+          onClick={() => setActiveArticle(null)}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-4 overflow-y-auto flex items-start justify-center"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#FAF6EE] border-2 border-[#C28E36] rounded-2xl max-w-3xl w-full my-8 overflow-hidden shadow-2xl"
+          >
+            <div className="bg-[#160E0C] text-[#F3D599] px-6 py-3.5 flex justify-between items-center border-b border-[#C28E36]">
+              <span className="text-xs font-bold uppercase tracking-widest">
+                {isEn ? activeArticle.catEn : activeArticle.catHi}
+              </span>
+              <button
+                onClick={() => setActiveArticle(null)}
+                className="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold"
+              >
+                ✕ Close
+              </button>
+            </div>
+            <img src={activeArticle.cover} alt="" className="w-full h-64 object-cover border-b-2 border-[#C28E36]" />
+            <div className="p-7 sm:p-9">
+              <h2 className="text-2xl sm:text-3xl text-[#160E0C] mb-4">
+                {isEn ? activeArticle.titleEn : activeArticle.titleHi}
+              </h2>
+              {activeArticle.shloka && (
+                <div className="bg-[#F2E8D7] border-l-4 border-[#C84B1C] px-4 py-3 text-base text-[#160E0C] mb-5 rounded-r-lg">
+                  {activeArticle.shloka}
+                </div>
+              )}
+              <div className="space-y-5 text-[17px] font-serif text-[#1E1714] leading-[1.9] whitespace-pre-line">
+                {isEn ? activeArticle.bodyEn : activeArticle.bodyHi}
+              </div>
+              <div className="mt-7 pt-5 border-t border-[#C28E36]/35 flex flex-wrap justify-between items-center gap-3">
+                <a
+                  href="#inquiry"
+                  onClick={() => {
+                    setSelectedInterest(activeArticle.interest);
+                    setActiveArticle(null);
+                  }}
+                  className="px-5 py-2.5 rounded-lg bg-[#C84B1C] text-white font-bold text-sm"
+                >
+                  {isEn ? "Inquire About This Journey" : "इस विषय पर यात्रा / सेवा पूछें"}
+                </a>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(
+                    (isEn ? activeArticle.titleEn : activeArticle.titleHi) + " — Divya Gyaan Ganga"
+                  )}`}
+                  target="_blank"
+                  className="text-sm font-bold text-[#C84B1C]"
+                >
+                  {isEn ? "Share on WhatsApp →" : "WhatsApp पर साझा करें →"}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Footer */}
+      <footer className="bg-[#120A08] text-[#CFC3B4] pt-14 pb-10 px-6 border-t-2 border-[#C28E36]">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 pb-10 border-b border-[#C28E36]/25">
+          <div>
+            <h4 className="text-xl font-serif text-[#F3D599] font-bold">
+              {isEn ? "Divya Gyaan Ganga" : "दिव्य ज्ञान गंगा"}
+            </h4>
+            <p className="text-xs leading-relaxed text-[#CFC3B4]/90 mt-3 max-w-sm">
+              {isEn
+                ? "A dedicated devotional portal preserving Sanatan wisdom, sacred fasts, daily panchang, and authentic pilgrimage guidance across India."
+                : "सनातन धर्म, प्रमाणिक व्रत-त्योहार, दैनिक पंचांग एवं पावन भारत तीर्थ यात्राओं को समर्पित एक विश्वसनीय आध्यात्मिक मंच।"}
+            </p>
+            <p className="text-xs text-[#E6BE6C] mt-4 font-semibold">
+              ॥ सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ॥
+            </p>
+          </div>
+          <div>
+            <h5 className="text-xs uppercase tracking-[0.2em] text-[#E6BE6C] font-bold mb-4">
+              {isEn ? "Quick Navigation" : "प्रमुख कड़ियाँ"}
+            </h5>
+            <ul className="space-y-2.5 text-xs">
+              <li><a href="#daily-panchang-strip" className="hover:text-[#F3D599] transition">{isEn ? "Daily Panchang & Shloka" : "आज का पंचांग व श्लोक"}</a></li>
+              <li><a href="#articles" className="hover:text-[#F3D599] transition">{isEn ? "Sanatan Essays & Guides" : "धार्मिक ज्ञान एवं लेख"}</a></li>
+              <li><a href="#tours" className="hover:text-[#F3D599] transition">{isEn ? "Sacred Pilgrimage Tours" : "पावन भारत आध्यात्मिक यात्रा"}</a></li>
+              <li><a href="#shop" className="hover:text-[#F3D599] transition">{isEn ? "Sacred Pujan Store" : "दिव्य पूजन स्टोर"}</a></li>
+              <li><a href="#inquiry" className="hover:text-[#F3D599] transition">{isEn ? "Yatra Inquiry & Guidance" : "यात्रा परामर्श व संपर्क"}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 className="text-xs uppercase tracking-[0.2em] text-[#E6BE6C] font-bold mb-4">
+              {isEn ? "Connect & Receive Updates" : "संपर्क एवं पावन संदेश"}
+            </h5>
+            <p className="text-xs text-[#CFC3B4]/90 leading-relaxed mb-4">
+              {isEn
+                ? "Get Ekadashi dates, festival reminders, and curated pilgrimage itineraries directly on WhatsApp."
+                : "प्रत्येक एकादशी, शुभ मुहूर्त और तीर्थ यात्रा की जानकारी सीधे WhatsApp पर प्राप्त करें।"}
+            </p>
+            <a
+              href="https://wa.me/919120329548"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block px-5 py-2.5 rounded-full bg-[#C28E36] text-[#160E0C] text-xs font-bold hover:bg-[#E6BE6C] transition"
+            >
+              {isEn ? "WhatsApp: +91 91203 29548 →" : "WhatsApp संपर्क: +91 91203 29548 →"}
+            </a>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#CFC3B4]/75">
+          <p>© {new Date().getFullYear()} {isEn ? "Divya Gyaan Ganga. All rights reserved." : "दिव्य ज्ञान गंगा। सर्वाधिकार सुरक्षित।"}</p>
+          <p>{isEn ? "Dedicated to Sanatan Culture & Sacred Wisdom" : "सनातन संस्कृति एवं आध्यात्मिक चेतना को समर्पित"}</p>
+        </div>
+      </footer>
+
+      {/* Floating Bhakti Mode / Om Naad Audio Toggle */}
+      <button
+        type="button"
+        onClick={toggleBhaktiAudio}
+        title={isEn ? "Toggle Sacred Sound" : "शंख व नाद (भक्ति मोड)"}
+        className={`fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full text-xs font-bold shadow-xl border transition flex items-center gap-2 cursor-pointer ${
+          bhaktiOn
+            ? "bg-[#C28E36] text-[#160E0C] border-[#F3D599] animate-pulse"
+            : "bg-[#160E0C] text-[#F3D599] border-[#C28E36] hover:bg-[#C28E36] hover:text-[#160E0C]"
+        }`}
+      >
+        <span>{bhaktiOn ? "🔔" : "🔕"}</span>
+        <span>{isEn ? (bhaktiOn ? "Om Naad On" : "Bhakti Mode") : (bhaktiOn ? "ॐ नाद चालू" : "भक्ति मोड")}</span>
+      </button>
     </div>
   );
 }
