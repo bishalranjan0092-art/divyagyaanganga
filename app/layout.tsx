@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Devanagari, Karma } from "next/font/google";
 import "./globals.css";
+import SplashScreen from "@/components/SplashScreen";
 
 const notoSansDevanagari = Noto_Sans_Devanagari({
   variable: "--font-noto-sans-devanagari",
@@ -32,7 +33,8 @@ export default function RootLayout({
       lang="hi"
       className={`${notoSansDevanagari.variable} ${karma.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <SplashScreen />{children}</body>
     </html>
   );
 }
