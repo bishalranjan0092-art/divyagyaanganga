@@ -177,7 +177,7 @@ export default function HomePage() {
       setBhaktiOn(false);
     }
   }
-  const [selectedInterest, setSelectedInterest] = useState(isEn ? "Haridwar - Rishikesh Spiritual Tour" : "हरिद्वार - ऋषिकेश आध्यात्मिक यात्रा");
+  const [selectedInterest, setSelectedInterest] = useState("हरिद्वार - ऋषिकेश आध्यात्मिक यात्रा");
   const [cart, setCart] = useState<{id: string; name: string; price: string}[]>([]);
   const [uName, setUName] = useState("");
   const [uPhone, setUPhone] = useState("");
