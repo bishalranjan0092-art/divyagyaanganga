@@ -37,17 +37,15 @@ h3, h4 {
 
 
 
+
+
 @keyframes splashFullZoom {
   0% {
     opacity: 0;
     transform: scale(0);
   }
-  15% {
+  18% {
     opacity: 1;
-  }
-  75% {
-    opacity: 1;
-    transform: scale(1.03);
   }
   100% {
     opacity: 1;
@@ -56,5 +54,5 @@ h3, h4 {
 }
 
 .splash-full-zoom {
-  animation: splashFullZoom 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splashFullZoom 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
