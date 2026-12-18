@@ -34,7 +34,7 @@ export default function RootLayout({
       className={`${notoSansDevanagari.variable} ${karma.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
-        <SplashScreen />{children}</body>
+        <SplashScreen /><div id="dgg-page-content" className="min-h-full flex flex-col flex-1 will-change-transform">{children}</div></body>
     </html>
   );
 }
