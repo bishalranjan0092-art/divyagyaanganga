@@ -17,6 +17,10 @@ jobs:
         with:
           node-version: "20"
       - run: npm install && npm install --no-save dotenv @google/generative-ai firebase-admin
+      - name: Create temporary Firebase service account
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > service-account.json
       - name: Generate Daily Sanatan Draft
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
