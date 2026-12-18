@@ -73,7 +73,7 @@ export default async function ArticlePage({
     <main className="min-h-screen bg-[#FAF6EE] text-[#1E1714] pb-20">
       {/* Top Bar */}
       <div className="bg-[#160E0C] text-[#FAF6EE] py-4 px-6 border-b border-[#C28E36]/40">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
+        <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link
             href="/"
             className="text-sm font-semibold text-[#F6DFA4] hover:text-white transition"
@@ -87,7 +87,7 @@ export default async function ArticlePage({
       </div>
 
       {/* Article Container */}
-      <article className="max-w-3xl mx-auto px-5 sm:px-8 mt-10">
+      <article className="max-w-6xl mx-auto px-5 sm:px-8 mt-10">
         <header className="mb-8">
           <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#C84B1C] bg-[#C84B1C]/10 px-3 py-1 rounded-full mb-4">
             {category}
