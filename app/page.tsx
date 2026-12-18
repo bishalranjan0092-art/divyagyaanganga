@@ -331,31 +331,31 @@ export default function HomePage() {
             </div>
           </div>
 
-          <aside className="relative overflow-hidden lg:col-span-5 bg-[#190D08] border-2 border-[#F3D599]/55 rounded-t-[130px] rounded-b-2xl p-8 pt-12 shadow-2xl ring-1 ring-[#F3D599]/20 ring-inset">
+          <aside className="relative lg:col-span-5 px-6 py-10">
             <img
               src="/images/kedarnath-card.png"
               alt="Kedarnath Temple"
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom opacity-45"
+              className="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom opacity-70"
+              style={{
+                WebkitMaskImage: "radial-gradient(ellipse 85% 85% at 50% 55%, black 40%, transparent 100%)",
+                maskImage: "radial-gradient(ellipse 85% 85% at 50% 55%, black 40%, transparent 100%)",
+              }}
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#160E0C]/80 via-[#160E0C]/65 to-[#160E0C]/45"
-            />
-            <div className="relative z-10 text-center pb-3 mb-5 border-b border-[#F3D599]/35 text-xs tracking-widest uppercase text-[#F3D599] font-bold">
+            <div className="relative z-10 text-center pb-3 mb-5 border-b border-[#F3D599]/40 text-xs tracking-widest uppercase text-[#F3D599] font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
               {isEn ? "❖ FEATURED EDITORIAL READS ❖" : "❖ विशेष संपादकीय पाठ ❖"}
             </div>
-            <div className="relative z-10 space-y-4">
+            <div className="relative z-10 space-y-5">
               {articles.slice(0, 3).map((art) => (
                 <div
                   key={art.id}
                   onClick={() => window.location.href = `/articles/${art.id}`}
-                  className="pb-3 border-b border-white/15 last:border-none cursor-pointer group"
+                  className="pb-4 border-b border-white/20 last:border-none cursor-pointer group"
                 >
-                  <span className="text-[11px] font-bold text-[#FF9E6D] uppercase">
+                  <span className="text-[11px] font-bold text-[#FF9E6D] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
                     {isEn ? art.catEn : art.catHi}
                   </span>
-                  <h4 className="text-base font-semibold text-white group-hover:text-[#F3D599] transition mt-0.5 drop-shadow">
+                  <h4 className="text-base font-semibold text-white group-hover:text-[#F3D599] transition mt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
                     {isEn ? art.titleEn : art.titleHi}
                   </h4>
                 </div>
