@@ -1,0 +1,26 @@
+name: Divya Gyaan Ganga Daily Bot
+
+on:
+  schedule:
+    - cron: "30 23 * * *" # Daily 5:00 AM IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install
+      - name: Generate Daily Sanatan Draft
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_IMAGE_REPO: ${{ secrets.IMAGE_REPO }}
+          GITHUB_IMAGE_BRANCH: ${{ secrets.IMAGE_BRANCH }}
+        run: node scripts/fetch-sanatan-drafts.js
