@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Khand, Rozha_One } from "next/font/google";
+import { Noto_Sans_Devanagari, Rozha_One } from "next/font/google";
 import "./globals.css";
 
-const khand = Khand({
-  variable: "--font-khand",
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  variable: "--font-noto-sans-devanagari",
   subsets: ["devanagari", "latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html
       lang="hi"
-      className={`${khand.variable} ${rozhaOne.variable} h-full antialiased`}
+      className={`${notoSansDevanagari.variable} ${rozhaOne.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>
