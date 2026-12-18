@@ -331,36 +331,34 @@ export default function HomePage() {
             </div>
           </div>
 
-          <aside className="relative lg:col-span-5 px-6 py-10">
+          <aside className="relative overflow-hidden lg:col-span-5 rounded-3xl bg-[#190D08]/90 backdrop-blur-md border border-[#F3D599]/40 shadow-2xl flex flex-col justify-between min-h-[480px]">
+            <div className="relative z-10 p-7 pb-4">
+              <div className="text-center pb-3 mb-5 border-b border-[#F3D599]/30 text-xs tracking-widest uppercase text-[#F3D599] font-bold">
+                {isEn ? "❖ FEATURED EDITORIAL READS ❖" : "❖ विशेष संपादकीय पाठ ❖"}
+              </div>
+              <div className="space-y-4">
+                {articles.slice(0, 3).map((art) => (
+                  <div
+                    key={art.id}
+                    onClick={() => (window.location.href = `/articles/${art.id}`)}
+                    className="pb-3.5 border-b border-white/15 last:border-none cursor-pointer group"
+                  >
+                    <span className="text-[11px] font-bold text-[#FF9E6D] uppercase">
+                      {isEn ? art.catEn : art.catHi}
+                    </span>
+                    <h4 className="text-base font-semibold text-white group-hover:text-[#F3D599] transition mt-0.5">
+                      {isEn ? art.titleEn : art.titleHi}
+                    </h4>
+                  </div>
+                ))}
+              </div>
+            </div>
             <img
               src="/images/kedarnath-transparent.png"
               alt="Kedarnath Temple"
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-6 -bottom-6 top-0 w-[calc(100%+3rem)] h-[calc(100%+1.5rem)] object-contain object-bottom opacity-65"
-              style={{
-                WebkitMaskImage: "radial-gradient(ellipse 80% 80% at 50% 70%, black 55%, transparent 100%)",
-                maskImage: "radial-gradient(ellipse 80% 80% at 50% 70%, black 55%, transparent 100%)",
-              }}
+              className="pointer-events-none w-full h-52 object-cover object-bottom -mt-6"
             />
-            <div className="relative z-10 text-center pb-3 mb-5 border-b border-[#F3D599]/40 text-xs tracking-widest uppercase text-[#F3D599] font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
-              {isEn ? "❖ FEATURED EDITORIAL READS ❖" : "❖ विशेष संपादकीय पाठ ❖"}
-            </div>
-            <div className="relative z-10 space-y-5">
-              {articles.slice(0, 3).map((art) => (
-                <div
-                  key={art.id}
-                  onClick={() => window.location.href = `/articles/${art.id}`}
-                  className="pb-4 border-b border-white/25 last:border-none cursor-pointer group"
-                >
-                  <span className="text-[11px] font-bold text-[#FF9E6D] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
-                    {isEn ? art.catEn : art.catHi}
-                  </span>
-                  <h4 className="text-base font-semibold text-white group-hover:text-[#F3D599] transition mt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-                    {isEn ? art.titleEn : art.titleHi}
-                  </h4>
-                </div>
-              ))}
-            </div>
           </aside>
         </div>
       </section>
