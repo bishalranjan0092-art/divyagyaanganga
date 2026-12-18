@@ -12,11 +12,11 @@ export default function SplashScreen() {
       return;
     }
 
-    const fadeTimer = setTimeout(() => setFading(true), 1400);
+    const fadeTimer = setTimeout(() => setFading(true), 2100);
     const hideTimer = setTimeout(() => {
       setVisible(false);
       sessionStorage.setItem("dgg_splash_seen", "1");
-    }, 2050);
+    }, 2800);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -28,16 +28,19 @@ export default function SplashScreen() {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-[#090605] transition-opacity duration-700 ease-out ${
+      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-[#090605] overflow-hidden transition-opacity duration-700 ease-out ${
         fading ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      <div className="absolute w-80 h-80 rounded-full bg-[#C28E36]/25 blur-3xl animate-pulse" />
-      <div className="relative z-10 splash-zoom">
+      {/* Full-screen Golden Aura */}
+      <div className="absolute w-[90vmin] h-[90vmin] rounded-full bg-[#C28E36]/20 blur-3xl animate-pulse" />
+
+      {/* Logo scaling from 0 to full visible page */}
+      <div className="relative z-10 splash-full-zoom flex items-center justify-center">
         <img
           src="/images/logo.webp"
           alt="Divya Gyaan Ganga"
-          className="w-56 h-56 sm:w-64 sm:h-64 rounded-full object-contain drop-shadow-[0_0_35px_rgba(243,213,153,0.5)]"
+          className="w-[86vmin] h-[86vmin] max-w-[92vw] max-h-[92vh] rounded-full object-contain drop-shadow-[0_0_55px_rgba(243,213,153,0.45)]"
         />
       </div>
     </div>
