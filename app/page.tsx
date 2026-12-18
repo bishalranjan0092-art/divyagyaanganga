@@ -331,34 +331,34 @@ export default function HomePage() {
             </div>
           </div>
 
-          <aside className="relative overflow-hidden lg:col-span-5 rounded-3xl bg-[#190D08]/90 backdrop-blur-md border border-[#F3D599]/40 shadow-2xl flex flex-col justify-between min-h-[480px]">
-            <div className="relative z-10 p-7 pb-4">
-              <div className="text-center pb-3 mb-5 border-b border-[#F3D599]/30 text-xs tracking-widest uppercase text-[#F3D599] font-bold">
-                {isEn ? "❖ FEATURED EDITORIAL READS ❖" : "❖ विशेष संपादकीय पाठ ❖"}
+          <aside className="relative overflow-hidden lg:col-span-5 rounded-full bg-[#160E0C] border-2 border-[#F3D599]/40 shadow-2xl min-h-[540px] flex flex-col">
+            <img
+              src="/images/kedarnath-card.png"
+              alt="Kedarnath Temple"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom"
+            />
+            <div className="relative z-10 mx-auto mt-10 w-[86%] rounded-full bg-[#120A08]/92 border border-[#F3D599]/30 px-7 py-10 shadow-xl backdrop-blur-sm">
+              <div className="text-center pb-3 mb-4 border-b border-[#F3D599]/30 text-[11px] tracking-widest uppercase text-[#F3D599] font-bold">
+                {isEn ? "❖ FEATURED EDITORIAL ❖" : "❖ विशेष संपादकीय पाठ ❖"}
               </div>
               <div className="space-y-4">
                 {articles.slice(0, 3).map((art) => (
                   <div
                     key={art.id}
                     onClick={() => (window.location.href = `/articles/${art.id}`)}
-                    className="pb-3.5 border-b border-white/15 last:border-none cursor-pointer group"
+                    className="pb-3 border-b border-white/15 last:border-none cursor-pointer group text-center"
                   >
-                    <span className="text-[11px] font-bold text-[#FF9E6D] uppercase">
+                    <span className="text-[10px] font-bold text-[#FF9E6D] uppercase">
                       {isEn ? art.catEn : art.catHi}
                     </span>
-                    <h4 className="text-base font-semibold text-white group-hover:text-[#F3D599] transition mt-0.5">
+                    <h4 className="text-sm font-semibold text-white group-hover:text-[#F3D599] transition mt-0.5 leading-snug">
                       {isEn ? art.titleEn : art.titleHi}
                     </h4>
                   </div>
                 ))}
               </div>
             </div>
-            <img
-              src="/images/kedarnath-transparent.png"
-              alt="Kedarnath Temple"
-              aria-hidden="true"
-              className="pointer-events-none w-full h-52 object-cover object-bottom -mt-6"
-            />
           </aside>
         </div>
       </section>
