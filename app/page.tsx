@@ -38,7 +38,7 @@ const DEFAULT_ARTICLES: Article[] = [
     titleHi: "हरिद्वार और ऋषिकेश: हिमालय की गोद में आध्यात्मिक शांति के दो केंद्र",
     titleEn: "Haridwar & Rishikesh: Twin Gateways to Himalayan Spirituality",
     shloka: "॥ गंगे च यमुने चैव गोदावरि सरस्वति । नर्मदे सिन्धु कावेरि जलेऽस्मिन् सन्निधिं कुरु ॥",
-    cover: "/images/tour-haridwar.png",
+    cover: "/images/tour-haridwar.webp",
     bodyHi:
       "भारत की आध्यात्मिक यात्रा में हरिद्वार और ऋषिकेश का स्थान अद्वितीय है। शास्त्रों में हरिद्वार को 'मायापुरी' और सप्तपुरियों में प्रमुख मोक्षदायिनी नगरी कहा गया है। यहीं से माँ गंगा हिमालय की दुर्गम कंदराओं को पार कर मानव कल्याण के लिए समतल भूमि पर अवतरित होती हैं।\n\nहर की पौड़ी के ब्रह्मकुंड पर प्रतिदिन सूर्यास्त के समय होने वाली गंगा आरती में जब सैकड़ों प्रज्वलित दीप जल की धारा में प्रवाहित होते हैं, तो संपूर्ण वातावरण वैदिक मंत्रों और शंखनाद से गूंज उठता है।\n\nहरिद्वार से मात्र 24 किलोमीटर दूर ऋषिकेश प्राचीन ऋषि-मुनियों की तपोभूमि रहा है। यहाँ के आश्रमों में प्रातः कालीन ध्यान, प्राणायाम और भगवद्गीता स्वाध्याय साधकों को जीवन की नई दिशा प्रदान करता है।",
     bodyEn:
@@ -52,7 +52,7 @@ const DEFAULT_ARTICLES: Article[] = [
     titleHi: "काशी, प्रयागराज और अयोध्या: सनातन संस्कृति का पावन त्रिकोण",
     titleEn: "Kashi, Prayagraj & Ayodhya: The Sacred Triangle of India",
     shloka: "॥ काश्यां हि काशते काशी काशी सर्वप्रकाशिका ॥",
-    cover: "/images/tour-kashi.png",
+    cover: "/images/tour-kashi.webp",
     bodyHi:
       "उत्तर भारत की आध्यात्मिक चेतना का केंद्र काशी, प्रयागराज और अयोध्या का यह पावन त्रिकोण है। काशी—जिसे अविमुक्त क्षेत्र कहा जाता है—सदियों से वेद, व्याकरण, संगीत और दर्शन की राजधानी रही है।\n\nप्रयागराज में गंगा, यमुना और अदृश्य सरस्वती का त्रिवेणी संगम है, जबकि अयोध्या धाम में पावन सरयू नदी के तट पर भगवान श्री राम के आदर्श, धर्म और लोककल्याण की परंपरा आज भी जीवंत है।",
     bodyEn:
@@ -66,7 +66,7 @@ const DEFAULT_ARTICLES: Article[] = [
     titleHi: "ब्रज और वृंदावन: प्रेम, संकीर्तन और मंदिर स्थापत्य की दिव्य परंपरा",
     titleEn: "Braj & Vrindavan: The Living Tradition of Devotion & Sacred Chant",
     shloka: "॥ राधे राधे गोविंद, गोविंद राधे ॥",
-    cover: "/images/tour-vrindavan.png",
+    cover: "/images/tour-vrindavan.webp",
     bodyHi:
       "ब्रज भूमि और वृंदावन भारतीय भक्ति परंपरा का हृदय है। यहाँ आध्यात्मिकता केवल शास्त्रों के अध्ययन तक सीमित नहीं, बल्कि संगीत, संकीर्तन, सेवा और प्रेममय भक्ति के रूप में हर मंदिर प्रांगण में जीवंत दिखाई देती है।\n\nयमुना आरती और श्री गिरिराज गोवर्धन की परिक्रमा प्रकृति, भक्ति और सनातन संस्कृति के प्रति कृतज्ञता व्यक्त करने का अनुपम माध्यम है।",
     bodyEn:
@@ -82,7 +82,7 @@ const DEFAULT_TOURS: TourItem[] = [
     durEn: "5 DAYS / 4 NIGHTS • HIMALAYAN GANGA",
     titleHi: "हरिद्वार – ऋषिकेश – देवप्रयाग आध्यात्मिक प्रवास",
     titleEn: "Haridwar, Rishikesh & Devprayag Ashram Immersion",
-    img: "/images/tour-haridwar.png",
+    img: "/images/tour-haridwar.webp",
     descHi: "गंगा आरती, वैदिक यज्ञ सहभागिता, हिमालय के शांत आश्रमों में ध्यान और संगम दर्शन।",
     descEn: "Experience evening Ganga Aarti, traditional Vedic fire rituals, guided ashram stays, and the sacred confluence at Devprayag.",
     ptsHi: "अंग्रेजी एवं हिंदी जानकार आध्यात्मिक गाइड, आश्रम निवास व सात्विक भोजन, गंगा तट पर विशेष संकल्प पूजा",
@@ -94,7 +94,7 @@ const DEFAULT_TOURS: TourItem[] = [
     durEn: "6 DAYS / 5 NIGHTS • SACRED TRIANGLE",
     titleHi: "काशी – प्रयागराज – अयोध्या तीर्थ दर्शन यात्रा",
     titleEn: "Kashi, Prayagraj & Ayodhya Heritage Pilgrimage",
-    img: "/images/tour-kashi.png",
+    img: "/images/tour-kashi.webp",
     descHi: "बाबा विश्वनाथ दर्शन, नौका विहार, त्रिवेणी संगम स्नान और श्री राम जन्मभूमि अयोध्या की संपूर्ण यात्रा।",
     descEn: "Sunrise boat ride in Varanasi, Kashi Vishwanath darshan, Triveni Sangam in Prayagraj, and Sri Ram Janmabhoomi in Ayodhya.",
     ptsHi: "एयरपोर्ट/स्टेशन पिकअप और सत्यापित होटल, मंदिर दर्शन व ऐतिहासिक वॉक, परिवार व छोटे समूहों हेतु कस्टम प्लान",
@@ -106,7 +106,7 @@ const DEFAULT_TOURS: TourItem[] = [
     durEn: "4 DAYS / 3 NIGHTS • BHAKTI TRAIL",
     titleHi: "मथुरा – वृंदावन – गोवर्धन भक्ति यात्रा",
     titleEn: "Mathura, Vrindavan & Govardhan Bhakti Retreat",
-    img: "/images/tour-vrindavan.png",
+    img: "/images/tour-vrindavan.webp",
     descHi: "बांके बिहारी दर्शन, यमुना आरती, गोवर्धन परिक्रमा और ब्रज की दिव्य भक्ति संस्कृति का अनुभव।",
     descEn: "Immerse in the devotional heritage of Braj, temple kirtans, Yamuna Aarti, and guided Govardhan parikrama.",
     ptsHi: "संध्या भजन-कीर्तन व सत्संग सहभागिता, दिल्ली एयरपोर्ट से सीधी कार सुविधा, सुरक्षित एवं पारिवारिक आतिथ्य",
@@ -288,7 +288,7 @@ export default function HomePage() {
         className="relative text-[#FFFDF9] py-20 px-6 border-b-2 border-[#C28E36] bg-cover bg-center"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(18,10,8,0.92) 0%, rgba(18,10,8,0.72) 50%, rgba(18,10,8,0.32) 100%), url('/images/hero-ganga-aarti.png')",
+            "linear-gradient(90deg, rgba(18,10,8,0.92) 0%, rgba(18,10,8,0.72) 50%, rgba(18,10,8,0.32) 100%), url('/images/hero-ganga-aarti.webp')",
         }}
       >
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
@@ -333,7 +333,7 @@ export default function HomePage() {
 
           <aside className="relative overflow-hidden lg:col-span-5 rounded-[64px] bg-[#160E0C] border border-[#F3D599]/40 shadow-2xl min-h-[540px] flex flex-col">
             <img
-              src="/images/kedarnath-card.png"
+              src="/images/kedarnath-card.webp"
               alt="Kedarnath Temple"
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom"

@@ -17,16 +17,16 @@ const MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"]
 const DRY_RUN = process.argv.includes("--dry-run");
 
 const SANATAN_TOPICS = [
-  { topic: "केदारनाथ और बद्रीनाथ धाम की पौराणिक कथा एवं यात्रा मार्गदर्शन", catHi: "तीर्थ परिचय • 8 मिनट पाठ", catEn: "PILGRIMAGE GUIDE • 8 MIN READ", cover: "/images/tour-haridwar.png", interest: "Haridwar - Rishikesh Spiritual Tour" },
-  { topic: "काशी विश्वनाथ और गंगा आरती का आध्यात्मिक महत्व", catHi: "सांस्कृतिक धरोहर • 7 मिनट पाठ", catEn: "CULTURAL HERITAGE • 7 MIN READ", cover: "/images/tour-kashi.png", interest: "Kashi - Prayagraj - Ayodhya Heritage Tour" },
-  { topic: "श्रीमद्भगवद्गीता के वे 5 श्लोक जो जीवन का तनाव दूर करते हैं", catHi: "वैदिक दर्शन • 7 मिनट पाठ", catEn: "VEDIC WISDOM • 7 MIN READ", cover: "/images/hero-ganga-aarti.png", interest: "Haridwar - Rishikesh Spiritual Tour" },
-  { topic: "वृंदावन के बांके बिहारी मंदिर और गोवर्धन परिक्रमा की परंपरा", catHi: "भक्ति दर्शन • 8 मिनट पाठ", catEn: "BHAKTI PHILOSOPHY • 8 MIN READ", cover: "/images/tour-vrindavan.png", interest: "Mathura - Vrindavan Bhakti Retreat" },
-  { topic: "प्रयागराज त्रिवेणी संगम स्नान का पौराणिक व वैज्ञानिक महत्व", catHi: "तीर्थ परिचय • 7 मिनट पाठ", catEn: "PILGRIMAGE GUIDE • 7 MIN READ", cover: "/images/tour-kashi.png", interest: "Kashi - Prayagraj - Ayodhya Heritage Tour" },
-  { topic: "हरिद्वार हर की पौड़ी और ब्रह्मकुंड में संध्या दीपदान का रहस्य", catHi: "आध्यात्मिक परंपरा • 7 मिनट पाठ", catEn: "SACRED RITUALS • 7 MIN READ", cover: "/images/hero-ganga-aarti.png", interest: "Haridwar - Rishikesh Spiritual Tour" },
-  { topic: "अयोध्या श्री राम जन्मभूमि मंदिर की वास्तुकला और सरयू आरती का महत्व", catHi: "सांस्कृतिक धरोहर • 8 मिनट पाठ", catEn: "CULTURAL HERITAGE • 8 MIN READ", cover: "/images/tour-kashi.png", interest: "Kashi - Prayagraj - Ayodhya Heritage Tour" },
-  { topic: "ऋषिकेश में ध्यान, प्राणायाम और आश्रम जीवन का आध्यात्मिक विज्ञान", catHi: "वैदिक दर्शन • 7 मिनट पाठ", catEn: "VEDIC WISDOM • 7 MIN READ", cover: "/images/tour-haridwar.png", interest: "Haridwar - Rishikesh Spiritual Tour" },
-  { topic: "एकादशी व्रत की विधि, पौराणिक कथा और इसका आध्यात्मिक व शारीरिक लाभ", catHi: "व्रत व परंपरा • 7 मिनट पाठ", catEn: "SACRED FASTS • 7 MIN READ", cover: "/images/hero-ganga-aarti.png", interest: "Mathura - Vrindavan Bhakti Retreat" },
-  { topic: "द्वादश ज्योतिर्लिंग: भारत के 12 पावन शिवधामों का आध्यात्मिक परिचय", catHi: "तीर्थ परिचय • 9 मिनट पाठ", catEn: "PILGRIMAGE GUIDE • 9 MIN READ", cover: "/images/tour-kashi.png", interest: "Kashi - Prayagraj - Ayodhya Heritage Tour" }
+  { topic: "केदारनाथ और बद्रीनाथ धाम की पौराणिक कथा एवं यात्रा मार्गदर्शन", catHi: "तीर्थ परिचय • 8 मिनट पाठ", catEn: "PILGRIMAGE GUIDE • 8 MIN READ", cover: "/images/tour-haridwar.webp", interest: "Haridwar - Rishikesh Spiritual Tour" },
+  { topic: "काशी विश्वनाथ और गंगा आरती का आध्यात्मिक महत्व", catHi: "सांस्कृतिक धरोहर • 7 मिनट पाठ", catEn: "CULTURAL HERITAGE • 7 MIN READ", cover: "/images/tour-kashi.webp", interest: "Kashi - Prayagraj - Ayodhya Heritage Tour" },
+  { topic: "श्रीमद्भगवद्गीता के वे 5 श्लोक जो जीवन का तनाव दूर करते हैं", catHi: "वैदिक दर्शन • 7 मिनट पाठ", catEn: "VEDIC WISDOM • 7 MIN READ", cover: "/images/hero-ganga-aarti.webp", interest: "Haridwar - Rishikesh Spiritual Tour" },
+  { topic: "वृंदावन के बांके बिहारी मंदिर और गोवर्धन परिक्रमा की परंपरा", catHi: "भक्ति दर्शन • 8 मिनट पाठ", catEn: "BHAKTI PHILOSOPHY • 8 MIN READ", cover: "/images/tour-vrindavan.webp", interest: "Mathura - Vrindavan Bhakti Retreat" },
+  { topic: "प्रयागराज त्रिवेणी संगम स्नान का पौराणिक व वैज्ञानिक महत्व", catHi: "तीर्थ परिचय • 7 मिनट पाठ", catEn: "PILGRIMAGE GUIDE • 7 MIN READ", cover: "/images/tour-kashi.webp", interest: "Kashi - Prayagraj - Ayodhya Heritage Tour" },
+  { topic: "हरिद्वार हर की पौड़ी और ब्रह्मकुंड में संध्या दीपदान का रहस्य", catHi: "आध्यात्मिक परंपरा • 7 मिनट पाठ", catEn: "SACRED RITUALS • 7 MIN READ", cover: "/images/hero-ganga-aarti.webp", interest: "Haridwar - Rishikesh Spiritual Tour" },
+  { topic: "अयोध्या श्री राम जन्मभूमि मंदिर की वास्तुकला और सरयू आरती का महत्व", catHi: "सांस्कृतिक धरोहर • 8 मिनट पाठ", catEn: "CULTURAL HERITAGE • 8 MIN READ", cover: "/images/tour-kashi.webp", interest: "Kashi - Prayagraj - Ayodhya Heritage Tour" },
+  { topic: "ऋषिकेश में ध्यान, प्राणायाम और आश्रम जीवन का आध्यात्मिक विज्ञान", catHi: "वैदिक दर्शन • 7 मिनट पाठ", catEn: "VEDIC WISDOM • 7 MIN READ", cover: "/images/tour-haridwar.webp", interest: "Haridwar - Rishikesh Spiritual Tour" },
+  { topic: "एकादशी व्रत की विधि, पौराणिक कथा और इसका आध्यात्मिक व शारीरिक लाभ", catHi: "व्रत व परंपरा • 7 मिनट पाठ", catEn: "SACRED FASTS • 7 MIN READ", cover: "/images/hero-ganga-aarti.webp", interest: "Mathura - Vrindavan Bhakti Retreat" },
+  { topic: "द्वादश ज्योतिर्लिंग: भारत के 12 पावन शिवधामों का आध्यात्मिक परिचय", catHi: "तीर्थ परिचय • 9 मिनट पाठ", catEn: "PILGRIMAGE GUIDE • 9 MIN READ", cover: "/images/tour-kashi.webp", interest: "Kashi - Prayagraj - Ayodhya Heritage Tour" }
 ];
 
 function countWords(str = "") {
