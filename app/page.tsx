@@ -515,50 +515,79 @@ export default function HomePage() {
 
                 {filtered.length > 1 && (() => {
                   const restItems = filtered.slice(1);
-                  const gridCols =
-                    restItems.length === 1
-                      ? "grid-cols-1 max-w-2xl mx-auto"
-                      : restItems.length === 2
-                      ? "grid-cols-1 md:grid-cols-2"
-                      : restItems.length % 4 === 0
-                      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-                      : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+                  const total = restItems.length;
+                  const remainder = total % 3;
 
                   return (
-                    <div className={`grid ${gridCols} gap-6 items-stretch`}>
-                      {restItems.map((art, idx) => (
-                        <article
-                          key={art.id}
-                          onClick={() => (window.location.href = `/articles/${art.id}`)}
-                          style={{ animationDelay: `${(idx + 1) * 110}ms` }}
-                          className="dgg-fade-up bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:shadow-xl hover:-translate-y-1.5 hover:border-[#C28E36] transition-all duration-300 group h-full"
-                        >
-                          <div className="relative overflow-hidden aspect-video bg-[#160E0C]">
-                            <img
-                              src={art.cover}
-                              alt={isEn ? art.titleEn : art.titleHi}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out border-b-2 border-[#C28E36]"
-                            />
-                          </div>
-                          <div className="p-5 flex flex-col flex-1 justify-between">
-                            <div>
-                              <div className="font-serif text-[11px] font-bold text-[#C84B1C] uppercase tracking-wide mb-2">
-                                {isEn ? art.catEn : art.catHi}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 items-stretch">
+                      {restItems.map((art, idx) => {
+                        const isLastRow = remainder !== 0 && idx >= total - remainder;
+                        const spanClass =
+                          total === 1
+                            ? "md:col-span-2 lg:col-span-6"
+                            : isLastRow && remainder === 2
+                            ? "lg:col-span-3"
+                            : isLastRow && remainder === 1
+                            ? "md:col-span-2 lg:col-span-6"
+                            : "lg:col-span-2";
+
+                        const isWide =
+                          (total === 1) || (isLastRow && remainder === 1);
+
+                        return (
+                          <article
+                            key={art.id}
+                            onClick={() => (window.location.href = `/articles/${art.id}`)}
+                            style={{ animationDelay: `${(idx + 1) * 100}ms` }}
+                            className={`${spanClass} dgg-fade-up bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl overflow-hidden flex ${
+                              isWide ? "flex-col lg:flex-row" : "flex-col"
+                            } cursor-pointer hover:shadow-xl hover:-translate-y-1.5 hover:border-[#C28E36] transition-all duration-300 group h-full`}
+                          >
+                            <div
+                              className={`relative overflow-hidden bg-[#160E0C] ${
+                                isWide
+                                  ? "aspect-video lg:aspect-auto lg:w-1/2 lg:min-h-[260px]"
+                                  : "aspect-video w-full"
+                              }`}
+                            >
+                              <img
+                                src={art.cover}
+                                alt={isEn ? art.titleEn : art.titleHi}
+                                className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out ${
+                                  isWide
+                                    ? "border-b-2 lg:border-b-0 lg:border-r-2 border-[#C28E36]"
+                                    : "border-b-2 border-[#C28E36]"
+                                }`}
+                              />
+                            </div>
+                            <div
+                              className={`p-5 ${
+                                isWide ? "lg:p-8 lg:w-1/2" : ""
+                              } flex flex-col flex-1 justify-between`}
+                            >
+                              <div>
+                                <div className="font-serif text-[11px] font-bold text-[#C84B1C] uppercase tracking-wide mb-2">
+                                  {isEn ? art.catEn : art.catHi}
+                                </div>
+                                <h4
+                                  className={`font-serif ${
+                                    isWide ? "text-xl sm:text-2xl" : "text-lg"
+                                  } font-bold text-[#160E0C] mb-2 leading-snug group-hover:text-[#C84B1C] transition-colors line-clamp-2`}
+                                >
+                                  {isEn ? art.titleEn : art.titleHi}
+                                </h4>
+                                <p className="text-xs sm:text-sm text-[#5A4D45] line-clamp-3 leading-relaxed">
+                                  {isEn ? art.bodyEn : art.bodyHi}
+                                </p>
                               </div>
-                              <h4 className="font-serif text-lg font-bold text-[#160E0C] mb-2 leading-snug group-hover:text-[#C84B1C] transition-colors line-clamp-2">
-                                {isEn ? art.titleEn : art.titleHi}
-                              </h4>
-                              <p className="text-xs sm:text-sm text-[#5A4D45] line-clamp-3 leading-relaxed">
-                                {isEn ? art.bodyEn : art.bodyHi}
-                              </p>
+                              <div className="mt-4 pt-3 border-t border-[#C28E36]/20 flex items-center justify-between text-xs sm:text-sm font-bold text-[#C84B1C]">
+                                <span>{isEn ? "Read Full Essay" : "पूरा लेख पढ़ें"}</span>
+                                <span className="inline-block transform group-hover:translate-x-1.5 transition-transform duration-300">→</span>
+                              </div>
                             </div>
-                            <div className="mt-4 pt-3 border-t border-[#C28E36]/20 flex items-center justify-between text-xs sm:text-sm font-bold text-[#C84B1C]">
-                              <span>{isEn ? "Read Full Essay" : "पूरा लेख पढ़ें"}</span>
-                              <span className="inline-block transform group-hover:translate-x-1.5 transition-transform duration-300">→</span>
-                            </div>
-                          </div>
-                        </article>
-                      ))}
+                          </article>
+                        );
+                      })}
                     </div>
                   );
                 })()}
