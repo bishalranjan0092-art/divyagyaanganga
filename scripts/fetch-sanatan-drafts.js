@@ -49,6 +49,42 @@ async function generateWithFallback(prompt) {
   throw lastErr;
 }
 
+
+async function updateDailyShloka() {
+  const prompt = [
+    "आप 'दिव्य ज्ञान गंगा' के सनातन विद्वान हैं। श्रीमद्भगवद्गीता, उपनिषद, रामचरितमानस या वेद से एक 100% शुद्ध, प्रसिद्ध और प्रेरणादायक संस्कृत श्लोक चुनें (केवल 'कर्मण्येवाधिकारस्ते' को छोड़कर)।",
+    "केवल शुद्ध JSON में उत्तर दें (बिना markdown fences के):",
+    "{",
+    '  "shloka": "॥ शुद्ध और पूर्ण संस्कृत श्लोक ॥",',
+    '  "sourceHi": "ग्रंथ का नाम हिंदी में (जैसे: श्रीमद्भगवद्गीता 2.47)",',
+    '  "sourceEn": "Source name in English (e.g., Bhagavad Gita 2.47)",',
+    '  "meaningHi": "एक सरल व सटीक वाक्य में हिंदी अर्थ",',
+    '  "meaningEn": "One crisp, accurate sentence English meaning"',
+    "}"
+  ].join("\n");
+
+  const raw = await generateWithFallback(prompt);
+  const cleaned = raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+  const s = JSON.parse(cleaned);
+
+  const payload = {
+    shloka: s.shloka,
+    sourceHi: s.sourceHi || "श्रीमद्भगवद्गीता",
+    sourceEn: s.sourceEn || "Bhagavad Gita",
+    meaningHi: s.meaningHi,
+    meaningEn: s.meaningEn,
+    updatedAt: FieldValue.serverTimestamp(),
+  };
+
+  if (DRY_RUN) {
+    console.log("DRY RUN DAILY SHLOKA:\n", JSON.stringify(payload, null, 2));
+    return;
+  }
+
+  await db.collection("site_config").doc("daily_shloka").set(payload);
+  console.log("✅ Daily Shloka updated live in Firestore:", payload.shloka);
+}
+
 async function run() {
   if (!process.env.GEMINI_API_KEY) {
     throw new Error("GEMINI_API_KEY .env.local me nahi mili!");
@@ -147,11 +183,13 @@ async function run() {
     console.log("Final Hindi word count:", countWords(draftDoc.bodyHi));
     console.log("Final English word count:", countWords(draftDoc.bodyEn));
     console.log("DRY RUN OUTPUT:\n", JSON.stringify(draftDoc, null, 2));
+    await updateDailyShloka();
     return;
   }
 
   const ref = await db.collection("articles").add(draftDoc);
   console.log("✅ Research-based SEO Sanatan draft saved to Firestore! ID:", ref.id);
+  await updateDailyShloka();
 }
 
 run().catch((err) => {

@@ -183,6 +183,32 @@ export default function HomePage() {
   const [uPhone, setUPhone] = useState("");
   const [uCity, setUCity] = useState("");
   const [uNotes, setUNotes] = useState("");
+  const [dailyShloka, setDailyShloka] = useState({
+    shloka: "॥ कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ॥",
+    sourceHi: "श्रीमद्भगवद्गीता",
+    sourceEn: "BHAGAVAD GITA",
+    meaningHi: "आपका अधिकार केवल कर्म करने में है, फल की चिंता में नहीं।",
+    meaningEn: "You have a right to perform your prescribed duties, never to the fruits thereof."
+  });
+
+  useEffect(() => {
+    getDoc(doc(db, "site_config", "daily_shloka"))
+      .then((snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          if (d?.shloka) {
+            setDailyShloka({
+              shloka: d.shloka,
+              sourceHi: d.sourceHi || "श्रीमद्भगवद्गीता",
+              sourceEn: d.sourceEn || "BHAGAVAD GITA",
+              meaningHi: d.meaningHi || "",
+              meaningEn: d.meaningEn || "",
+            });
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     async function loadLiveContent() {
@@ -392,21 +418,23 @@ export default function HomePage() {
 
           <div className="md:col-span-6">
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#E6BE6C] font-semibold">
-              {!isEn ? "आज का दिव्य श्लोक (श्रीमद्भगवद्गीता)" : "DAILY SHLOKA (BHAGAVAD GITA)"}
+              {!isEn
+                ? `आज का दिव्य श्लोक (${dailyShloka.sourceHi})`
+                : `DAILY SHLOKA (${dailyShloka.sourceEn})`}
             </p>
             <p className="text-sm sm:text-base font-serif text-[#F3D599] mt-1">
-              ॥ कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ॥
+              {dailyShloka.shloka}
             </p>
             <p className="text-xs text-[#E8DFD1] mt-0.5">
-              {!isEn
-                ? "आपका अधिकार केवल कर्म करने में है, फल की चिंता में नहीं।"
-                : "You have a right to perform your prescribed duties, never to the fruits thereof."}
+              {!isEn ? dailyShloka.meaningHi : dailyShloka.meaningEn}
             </p>
           </div>
 
           <div className="md:col-span-2 flex md:justify-end">
             <a
-              href="https://wa.me/?text=%E0%A5%A5%20%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A5%87%E0%A4%B5%E0%A4%BE%E0%A4%A7%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%AE%E0%A4%BE%20%E0%A4%AB%E0%A4%B2%E0%A5%87%E0%A4%B7%E0%A5%81%20%E0%A4%95%E0%A4%A6%E0%A4%BE%E0%A4%9A%E0%A4%A8%20%E0%A5%A5%20-%20Divya%20Gyaan%20Ganga"
+              href={`https://wa.me/?text=${encodeURIComponent(
+                `${dailyShloka.shloka}\n${!isEn ? dailyShloka.meaningHi : dailyShloka.meaningEn}\n- Divya Gyaan Ganga`
+              )}`}
               target="_blank"
               rel="noreferrer"
               className="px-4 py-2 rounded-full border border-[#C28E36] text-[#F3D599] hover:bg-[#C28E36] hover:text-[#160E0C] transition text-xs font-bold whitespace-nowrap"
