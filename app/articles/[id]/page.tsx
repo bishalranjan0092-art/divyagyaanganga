@@ -65,6 +65,27 @@ export async function generateMetadata({
   };
 }
 
+function renderInlineFormatting(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={i} className="font-bold text-[#160E0C]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*")) {
+      return (
+        <em key={i} className="italic text-[#2B201A]">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    return part;
+  });
+}
+
 function renderFormattedBody(text: string) {
   const lines = text.split("\n");
   return lines.map((rawLine, idx) => {
@@ -77,7 +98,7 @@ function renderFormattedBody(text: string) {
           key={idx}
           className="text-xl sm:text-2xl font-serif font-bold text-[#160E0C] mt-7 mb-2"
         >
-          {line.replace(/^###\s+/, "")}
+          {renderInlineFormatting(line.replace(/^###\s+/, ""))}
         </h3>
       );
     }
@@ -88,7 +109,7 @@ function renderFormattedBody(text: string) {
           key={idx}
           className="text-2xl sm:text-3xl font-serif font-bold text-[#160E0C] mt-9 mb-3 pb-2 border-b border-[#C28E36]/40"
         >
-          {line.replace(/^##\s+/, "")}
+          {renderInlineFormatting(line.replace(/^##\s+/, ""))}
         </h2>
       );
     }
@@ -99,14 +120,14 @@ function renderFormattedBody(text: string) {
           key={idx}
           className="ml-5 list-disc text-[#3A2D25] leading-relaxed mb-1.5"
         >
-          {line.replace(/^[-*]\s+/, "")}
+          {renderInlineFormatting(line.replace(/^[-*]\s+/, ""))}
         </li>
       );
     }
 
     return (
       <p key={idx} className="text-[#3A2D25] leading-relaxed text-base sm:text-[17px] mb-3">
-        {line}
+        {renderInlineFormatting(line)}
       </p>
     );
   });
