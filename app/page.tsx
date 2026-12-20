@@ -1163,7 +1163,7 @@ export default function HomePage() {
             <div className="group bg-white rounded-2xl overflow-hidden border border-[#C28E36]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
               <div className="relative h-48 overflow-hidden bg-[#160E0C] border-b-2 border-[#C28E36]">
                 <img
-                  src="/images/yoga-surya.webp"
+                  src="/images/yoga-surya.png"
                   onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/images/tour-haridwar.webp"; }}
                   alt={isEn ? "Hatha Yoga & Surya Namaskar" : "हठ योग एवं सूर्य नमस्कार"}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -1199,7 +1199,7 @@ export default function HomePage() {
             <div className="group bg-white rounded-2xl overflow-hidden border border-[#C28E36]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
               <div className="relative h-48 overflow-hidden bg-[#160E0C] border-b-2 border-[#C28E36]">
                 <img
-                  src="/images/yoga-pranayama.webp"
+                  src="/images/yoga-pranayama.png"
                   onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/images/tour-haridwar.webp"; }}
                   alt={isEn ? "Pranayama & Breathwork" : "प्राणायाम एवं श्वास साधना"}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -1235,7 +1235,7 @@ export default function HomePage() {
             <div className="group bg-white rounded-2xl overflow-hidden border border-[#C28E36]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
               <div className="relative h-48 overflow-hidden bg-[#160E0C] border-b-2 border-[#C28E36]">
                 <img
-                  src="/images/yoga-dhyana.webp"
+                  src="/images/yoga-dhyana.png"
                   onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/images/tour-haridwar.webp"; }}
                   alt={isEn ? "Dhyana & Mantra Sadhana" : "ध्यान एवं मंत्र साधना"}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
