@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { collection, addDoc, getDocs, query, where, orderBy, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
@@ -116,9 +117,7 @@ export default function ReviewsSection({ isEn }: { isEn: boolean }) {
     const maxBytes = 4 * 1024 * 1024;
     if (file.size > maxBytes) {
       setErrorMsg(
-        isEn
-          ? "Image is too large (max 4 MB)."
-          : "फोटो बहुत बड़ी है (अधिकतम 4 MB)।"
+        isEn ? "Image is too large (max 4 MB)." : "फोटो बहुत बड़ी है (अधिकतम 4 MB)।"
       );
       return;
     }
@@ -191,6 +190,139 @@ export default function ReviewsSection({ isEn }: { isEn: boolean }) {
     }
   }
 
+  const modalContent = showModal ? (
+    <div
+      className="fixed inset-0 z-[9999] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) setShowModal(false);
+      }}
+    >
+      <div className="bg-[#FAF6EE] rounded-2xl max-w-lg w-full p-6 border-2 border-[#C28E36] shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-xl font-serif font-bold text-[#160E0C]">
+            {isEn ? "Share Your Review" : "अपना अनुभव साझा करें"}
+          </h3>
+          <button
+            type="button"
+            onClick={() => setShowModal(false)}
+            className="text-sm font-bold text-[#5C4528] hover:text-[#160E0C] px-2 py-1"
+          >
+            ✕
+          </button>
+        </div>
+
+        {submittedMsg ? (
+          <div className="p-4 rounded-xl bg-green-50 border border-green-300 text-green-800 text-sm">
+            {submittedMsg}
+            <button
+              type="button"
+              onClick={() => setShowModal(false)}
+              className="block mt-4 w-full py-2 rounded-xl bg-[#160E0C] text-[#F3D599] font-bold"
+            >
+              {isEn ? "Close" : "बंद करें"}
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-2 gap-3">
+              <input
+                type="text"
+                required
+                placeholder={isEn ? "Your Name *" : "आपका नाम *"}
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C28E36]/40 text-sm"
+              />
+              <input
+                type="text"
+                placeholder={isEn ? "City (e.g. Gorakhpur)" : "शहर (जैसे: गोरखपुर)"}
+                value={form.city}
+                onChange={(e) => setForm({ ...form, city: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C28E36]/40 text-sm"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <select
+                value={form.category}
+                onChange={(e) => setForm({ ...form, category: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C28E36]/40 text-sm"
+              >
+                <option value="गंगाजल एवं रुद्राक्ष">गंगाजल एवं रुद्राक्ष</option>
+                <option value="परिवार तीर्थ यात्रा">परिवार तीर्थ यात्रा</option>
+                <option value="योग एवं साधना">योग एवं साधना</option>
+                <option value="नियमित पाठक">नियमित पाठक</option>
+              </select>
+              <select
+                value={form.rating}
+                onChange={(e) => setForm({ ...form, rating: Number(e.target.value) })}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C28E36]/40 text-sm"
+              >
+                <option value={5}>★★★★★ (5 Stars)</option>
+                <option value={4}>★★★★ (4 Stars)</option>
+                <option value={3}>★★★ (3 Stars)</option>
+              </select>
+            </div>
+
+            <textarea
+              rows={4}
+              required
+              placeholder={isEn ? "Write your honest experience..." : "अपना अनुभव यहाँ लिखें..."}
+              value={form.message}
+              onChange={(e) => setForm({ ...form, message: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C28E36]/40 text-sm"
+            />
+
+            <div className="space-y-2.5">
+              <label className="block text-xs font-bold text-[#5C4528]">
+                {isEn ? "Upload Photo (optional, max 4 MB)" : "फोटो अपलोड करें (वैकल्पिक, अधिकतम 4 MB)"}
+              </label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleImageUpload}
+                className="w-full text-xs"
+              />
+              {uploading && (
+                <p className="text-xs text-[#C84B1C] font-semibold">
+                  {isEn ? "Uploading photo..." : "फोटो अपलोड हो रही है..."}
+                </p>
+              )}
+              {form.imageUrl && (
+                <p className="text-xs text-green-700 font-semibold">
+                  {isEn ? "✓ Photo uploaded!" : "✓ फोटो अपलोड हो गई!"}
+                </p>
+              )}
+
+              <label className="block text-xs font-bold text-[#5C4528] pt-1">
+                {isEn ? "YouTube Video / Shorts Link (optional)" : "YouTube वीडियो / Shorts लिंक (वैकल्पिक)"}
+              </label>
+              <input
+                type="url"
+                placeholder="https://youtu.be/... ya https://youtube.com/shorts/..."
+                value={form.youtubeUrl}
+                onChange={(e) => setForm({ ...form, youtubeUrl: e.target.value })}
+                className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#C28E36]/40 text-xs"
+              />
+            </div>
+
+            {errorMsg && <p className="text-xs text-red-600 font-semibold">{errorMsg}</p>}
+
+            <button
+              type="submit"
+              disabled={submitting || uploading}
+              className="w-full py-3 rounded-xl bg-[#C84B1C] text-white font-bold text-sm hover:bg-[#A63B14] transition disabled:opacity-60"
+            >
+              {submitting
+                ? isEn ? "Submitting..." : "भेजा जा रहा है..."
+                : isEn ? "Submit Review" : "अनुभव सबमिट करें"}
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  ) : null;
+
   return (
     <section className="max-w-7xl mx-auto px-6 py-16">
       <div className="text-center mb-10">
@@ -201,6 +333,7 @@ export default function ReviewsSection({ isEn }: { isEn: boolean }) {
           {isEn ? "Words from Our Spiritual Community" : "यात्रियों एवं पाठकों के विचार"}
         </h2>
         <button
+          type="button"
           onClick={() => {
             setSubmittedMsg("");
             setErrorMsg("");
@@ -262,132 +395,9 @@ export default function ReviewsSection({ isEn }: { isEn: boolean }) {
         })}
       </div>
 
-      {/* Modal */}
-      {showModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#FAF6EE] rounded-2xl max-w-lg w-full p-6 border-2 border-[#C28E36] shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-serif font-bold text-[#160E0C]">
-                {isEn ? "Share Your Review" : "अपना अनुभव साझा करें"}
-              </h3>
-              <button
-                onClick={() => setShowModal(false)}
-                className="text-sm font-bold text-[#5C4528] hover:text-[#160E0C]"
-              >
-                ✕
-              </button>
-            </div>
-
-            {submittedMsg ? (
-              <div className="p-4 rounded-xl bg-green-50 border border-green-300 text-green-800 text-sm">
-                {submittedMsg}
-                <button
-                  onClick={() => setShowModal(false)}
-                  className="block mt-4 w-full py-2 rounded-xl bg-[#160E0C] text-[#F3D599] font-bold"
-                >
-                  {isEn ? "Close" : "बंद करें"}
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
-                  <input
-                    type="text"
-                    required
-                    placeholder={isEn ? "Your Name *" : "आपका नाम *"}
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C28E36]/40 text-sm"
-                  />
-                  <input
-                    type="text"
-                    placeholder={isEn ? "City (e.g. Gorakhpur)" : "शहर (जैसे: गोरखपुर)"}
-                    value={form.city}
-                    onChange={(e) => setForm({ ...form, city: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C28E36]/40 text-sm"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <select
-                    value={form.category}
-                    onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C28E36]/40 text-sm"
-                  >
-                    <option value="गंगाजल एवं रुद्राक्ष">गंगाजल एवं रुद्राक्ष</option>
-                    <option value="परिवार तीर्थ यात्रा">परिवार तीर्थ यात्रा</option>
-                    <option value="योग एवं साधना">योग एवं साधना</option>
-                    <option value="नियमित पाठक">नियमित पाठक</option>
-                  </select>
-                  <select
-                    value={form.rating}
-                    onChange={(e) => setForm({ ...form, rating: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C28E36]/40 text-sm"
-                  >
-                    <option value={5}>★★★★★ (5 Stars)</option>
-                    <option value={4}>★★★★ (4 Stars)</option>
-                    <option value={3}>★★★ (3 Stars)</option>
-                  </select>
-                </div>
-
-                <textarea
-                  rows={4}
-                  required
-                  placeholder={isEn ? "Write your honest experience..." : "अपना अनुभव यहाँ लिखें..."}
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C28E36]/40 text-sm"
-                />
-
-                <div className="space-y-2.5">
-                  <label className="block text-xs font-bold text-[#5C4528]">
-                    {isEn ? "Upload Photo (optional, max 4 MB)" : "फोटो अपलोड करें (वैकल्पिक, अधिकतम 4 MB)"}
-                  </label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageUpload}
-                    className="w-full text-xs"
-                  />
-                  {uploading && (
-                    <p className="text-xs text-[#C84B1C] font-semibold">
-                      {isEn ? "Uploading photo..." : "फोटो अपलोड हो रही है..."}
-                    </p>
-                  )}
-                  {form.imageUrl && (
-                    <p className="text-xs text-green-700 font-semibold">
-                      {isEn ? "✓ Photo uploaded!" : "✓ फोटो अपलोड हो गई!"}
-                    </p>
-                  )}
-
-                  <label className="block text-xs font-bold text-[#5C4528] pt-1">
-                    {isEn ? "YouTube Video / Shorts Link (optional)" : "YouTube वीडियो / Shorts लिंक (वैकल्पिक)"}
-                  </label>
-                  <input
-                    type="url"
-                    placeholder="https://youtu.be/... ya https://youtube.com/shorts/..."
-                    value={form.youtubeUrl}
-                    onChange={(e) => setForm({ ...form, youtubeUrl: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#C28E36]/40 text-xs"
-                  />
-                </div>
-
-                {errorMsg && <p className="text-xs text-red-600 font-semibold">{errorMsg}</p>}
-
-                <button
-                  type="submit"
-                  disabled={submitting || uploading}
-                  className="w-full py-3 rounded-xl bg-[#C84B1C] text-white font-bold text-sm hover:bg-[#A63B14] transition disabled:opacity-60"
-                >
-                  {submitting
-                    ? isEn ? "Submitting..." : "भेजा जा रहा है..."
-                    : isEn ? "Submit Review" : "अनुभव सबमिट करें"}
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
+      {typeof document !== "undefined" && modalContent
+        ? createPortal(modalContent, document.body)
+        : null}
     </section>
   );
 }
