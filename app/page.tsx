@@ -1045,96 +1045,6 @@ export default function HomePage() {
       </section>
 
       {/* Trust Signals & Pilgrim Testimonials */}
-      <section id="trust-signals-section" className="max-w-7xl mx-auto px-6 pt-12 pb-6">
-        <div className="grid sm:grid-cols-3 gap-5 mb-12">
-          <div className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl p-6 text-center shadow-sm">
-            <p className="text-2xl sm:text-3xl font-serif font-bold text-[#C84B1C]">500+</p>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#160E0C] mt-1">
-              {isEn ? "Trusted Devotees & Pilgrims" : "श्रद्धालुओं का अटूट भरोसा"}
-            </p>
-          </div>
-          <div className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl p-6 text-center shadow-sm">
-            <p className="text-2xl sm:text-3xl font-serif font-bold text-[#C84B1C]">100%</p>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#160E0C] mt-1">
-              {isEn ? "Authentic Vedic Research" : "प्रमाणिक वैदिक विद्वानों द्वारा शोध"}
-            </p>
-          </div>
-          <div className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl p-6 text-center shadow-sm">
-            <p className="text-2xl sm:text-3xl font-serif font-bold text-[#C84B1C]">7 AM – 10 PM</p>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#160E0C] mt-1">
-              {isEn ? "Sacred Yatra Guidance" : "तीर्थ यात्रा मार्गदर्शन एवं सेवा"}
-            </p>
-          </div>
-        </div>
-
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="text-xs font-bold tracking-widest uppercase text-[#C84B1C]">
-            {isEn ? "DEVOTEE EXPERIENCES" : "श्रद्धालुओं के अनुभव"}
-          </span>
-          <h3 className="text-2xl sm:text-3xl font-serif text-[#160E0C] mt-1">
-            {isEn ? "Words from Our Spiritual Community" : "यात्रियों एवं पाठकों के विचार"}
-          </h3>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {[
-            {
-              quoteHi: "“हरिद्वार हर की पौड़ी से मंगाया गया गंगाजल और 5 मुखी रुद्राक्ष माला बिल्कुल शुद्ध और अच्छी पैकिंग में मिली। गृह प्रवेश पूजन में बड़ा आनंद आया।”",
-              quoteEn: "“The Gangajal from Har Ki Pauri and 5 Mukhi Rudraksha Mala arrived pure and well-packed. It made our Griha Pravesh puja truly special.”",
-              nameHi: "राजेश शर्मा",
-              nameEn: "Rajesh Sharma",
-              cityHi: "लखनऊ",
-              cityEn: "Lucknow",
-              tagHi: "गंगाजल एवं रुद्राक्ष",
-              tagEn: "Gangajal & Rudraksha",
-            },
-            {
-              quoteHi: "“यहाँ के एकादशी और व्रत से जुड़े लेख बेहद प्रमाणिक और सरल भाषा में होते हैं। मैं रोज़ सुबह श्लोक पढ़ती हूँ।”",
-              quoteEn: "“The articles on Ekadashi and sacred fasts are authentic and easy to understand. I read the daily shloka every morning.”",
-              nameHi: "अनिता वर्मा",
-              nameEn: "Anita Verma",
-              cityHi: "वाराणसी",
-              cityEn: "Varanasi",
-              tagHi: "नियमित पाठक",
-              tagEn: "Regular Reader",
-            },
-            {
-              quoteHi: "“परिवार के साथ ऋषिकेश और हरिद्वार की आध्यात्मिक यात्रा बहुत व्यवस्थित रही। दर्शन से लेकर रुकने तक पूरी टीम का व्यवहार अत्यंत विनम्र था।”",
-              quoteEn: "“Our family pilgrimage to Rishikesh and Haridwar was very well organized. From darshan to stay, the entire team was deeply courteous.”",
-              nameHi: "डॉ. सुरेश तिवारी",
-              nameEn: "Dr. Suresh Tiwari",
-              cityHi: "गोरखपुर",
-              cityEn: "Gorakhpur",
-              tagHi: "परिवार तीर्थ यात्रा",
-              tagEn: "Family Pilgrimage",
-            },
-          ].map((item, idx) => (
-            <div key={idx} className="bg-[#FFFDF9] border border-[#C28E36]/35 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[#C28E36] text-xs tracking-widest">★★★★★</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#F3D599]/35 text-[#8F6518] text-[10px] font-bold">
-                    {isEn ? item.tagEn : item.tagHi}
-                  </span>
-                </div>
-                <p className="text-sm text-[#5A4D45] leading-relaxed italic">
-                  {isEn ? item.quoteEn : item.quoteHi}
-                </p>
-              </div>
-              <div className="mt-4 pt-3 border-t border-[#C28E36]/25 flex items-center justify-between">
-                <span className="text-sm font-bold text-[#160E0C]">
-                  {isEn ? item.nameEn : item.nameHi}
-                </span>
-                <span className="text-xs text-[#C84B1C] font-semibold">
-                  {isEn ? item.cityEn : item.cityHi}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Yoga & Wellness Section */}
       <section
         id="yoga"
         className="relative overflow-hidden bg-gradient-to-b from-[#FAF6EE] via-[#F4ECDC] to-[#FAF6EE] py-20 px-6 border-t border-[#C28E36]/35"
@@ -1381,6 +1291,97 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="trust-signals-section" className="max-w-7xl mx-auto px-6 pt-12 pb-6">
+        <div className="grid sm:grid-cols-3 gap-5 mb-12">
+          <div className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl p-6 text-center shadow-sm">
+            <p className="text-2xl sm:text-3xl font-serif font-bold text-[#C84B1C]">500+</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#160E0C] mt-1">
+              {isEn ? "Trusted Devotees & Pilgrims" : "श्रद्धालुओं का अटूट भरोसा"}
+            </p>
+          </div>
+          <div className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl p-6 text-center shadow-sm">
+            <p className="text-2xl sm:text-3xl font-serif font-bold text-[#C84B1C]">100%</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#160E0C] mt-1">
+              {isEn ? "Authentic Vedic Research" : "प्रमाणिक वैदिक विद्वानों द्वारा शोध"}
+            </p>
+          </div>
+          <div className="bg-[#FFFDF9] border border-[#C28E36]/40 rounded-2xl p-6 text-center shadow-sm">
+            <p className="text-2xl sm:text-3xl font-serif font-bold text-[#C84B1C]">7 AM – 10 PM</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#160E0C] mt-1">
+              {isEn ? "Sacred Yatra Guidance" : "तीर्थ यात्रा मार्गदर्शन एवं सेवा"}
+            </p>
+          </div>
+        </div>
+
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="text-xs font-bold tracking-widest uppercase text-[#C84B1C]">
+            {isEn ? "DEVOTEE EXPERIENCES" : "श्रद्धालुओं के अनुभव"}
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-serif text-[#160E0C] mt-1">
+            {isEn ? "Words from Our Spiritual Community" : "यात्रियों एवं पाठकों के विचार"}
+          </h3>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            {
+              quoteHi: "“हरिद्वार हर की पौड़ी से मंगाया गया गंगाजल और 5 मुखी रुद्राक्ष माला बिल्कुल शुद्ध और अच्छी पैकिंग में मिली। गृह प्रवेश पूजन में बड़ा आनंद आया।”",
+              quoteEn: "“The Gangajal from Har Ki Pauri and 5 Mukhi Rudraksha Mala arrived pure and well-packed. It made our Griha Pravesh puja truly special.”",
+              nameHi: "राजेश शर्मा",
+              nameEn: "Rajesh Sharma",
+              cityHi: "लखनऊ",
+              cityEn: "Lucknow",
+              tagHi: "गंगाजल एवं रुद्राक्ष",
+              tagEn: "Gangajal & Rudraksha",
+            },
+            {
+              quoteHi: "“यहाँ के एकादशी और व्रत से जुड़े लेख बेहद प्रमाणिक और सरल भाषा में होते हैं। मैं रोज़ सुबह श्लोक पढ़ती हूँ।”",
+              quoteEn: "“The articles on Ekadashi and sacred fasts are authentic and easy to understand. I read the daily shloka every morning.”",
+              nameHi: "अनिता वर्मा",
+              nameEn: "Anita Verma",
+              cityHi: "वाराणसी",
+              cityEn: "Varanasi",
+              tagHi: "नियमित पाठक",
+              tagEn: "Regular Reader",
+            },
+            {
+              quoteHi: "“परिवार के साथ ऋषिकेश और हरिद्वार की आध्यात्मिक यात्रा बहुत व्यवस्थित रही। दर्शन से लेकर रुकने तक पूरी टीम का व्यवहार अत्यंत विनम्र था।”",
+              quoteEn: "“Our family pilgrimage to Rishikesh and Haridwar was very well organized. From darshan to stay, the entire team was deeply courteous.”",
+              nameHi: "डॉ. सुरेश तिवारी",
+              nameEn: "Dr. Suresh Tiwari",
+              cityHi: "गोरखपुर",
+              cityEn: "Gorakhpur",
+              tagHi: "परिवार तीर्थ यात्रा",
+              tagEn: "Family Pilgrimage",
+            },
+          ].map((item, idx) => (
+            <div key={idx} className="bg-[#FFFDF9] border border-[#C28E36]/35 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[#C28E36] text-xs tracking-widest">★★★★★</span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#F3D599]/35 text-[#8F6518] text-[10px] font-bold">
+                    {isEn ? item.tagEn : item.tagHi}
+                  </span>
+                </div>
+                <p className="text-sm text-[#5A4D45] leading-relaxed italic">
+                  {isEn ? item.quoteEn : item.quoteHi}
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-[#C28E36]/25 flex items-center justify-between">
+                <span className="text-sm font-bold text-[#160E0C]">
+                  {isEn ? item.nameEn : item.nameHi}
+                </span>
+                <span className="text-xs text-[#C84B1C] font-semibold">
+                  {isEn ? item.cityEn : item.cityHi}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Yoga & Wellness Section */}
+      
       <section id="inquiry" className="max-w-5xl mx-auto px-6 py-16">
         <div id="inquiry-contact-strip" className="max-w-5xl mx-auto px-6 mb-6">
           <div className="grid sm:grid-cols-3 gap-4 bg-[#160E0C] text-[#FAF6EE] border border-[#C28E36]/60 rounded-2xl p-5 shadow-md">
