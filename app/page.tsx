@@ -1135,116 +1135,185 @@ export default function HomePage() {
       </section>
 
       {/* Yoga & Wellness Section */}
-      <section id="yoga" className="bg-[#FAF6EE] py-16 px-6 border-t border-[#C28E36]/30">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold tracking-widest uppercase text-[#C84B1C]">
-              {isEn ? "YOGA & HOLISTIC WELLNESS" : "योग, प्राणायाम एवं ध्यान"}
+      <section
+        id="yoga"
+        className="relative overflow-hidden bg-gradient-to-b from-[#FAF6EE] via-[#F4ECDC] to-[#FAF6EE] py-20 px-6 border-t border-[#C28E36]/35"
+      >
+        {/* Subtle decorative aura */}
+        <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[320px] rounded-full bg-[#C28E36]/12 blur-3xl" />
+
+        <div className="relative max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#160E0C] text-[#F3D599] text-[11px] font-bold tracking-wider uppercase border border-[#C28E36]/60 shadow-sm">
+              <span>ॐ</span>
+              {isEn ? "HIMALAYAN YOGA & WELLNESS" : "प्राचीन योग, प्राणायाम एवं ध्यान"}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif text-[#160E0C] mt-2">
+            <h2 className="text-3xl sm:text-5xl font-serif text-[#160E0C] mt-4 leading-tight">
               {isEn ? "Balance Body, Mind & Soul" : "शरीर, मन और आत्मा का दिव्य संतुलन"}
             </h2>
-            <p className="text-sm text-[#4A3B32] mt-3">
+            <p className="text-sm sm:text-base text-[#4A3B32] mt-3 leading-relaxed">
               {isEn
-                ? "Daily traditional yoga, pranayama, and guided meditation practices rooted in authentic Sanatan wisdom."
-                : "प्राचीन सनातन परंपरा पर आधारित दैनिक योगाभ्यास, प्राणायाम और ध्यान साधना से पाएं स्वस्थ जीवन और मानसिक शांति।"}
+                ? "Daily traditional yoga, pranayama, and guided meditation rooted in authentic Sanatan wisdom—read guides or join our live batches."
+                : "प्राचीन सनातन परंपरा पर आधारित दैनिक योगाभ्यास, प्राणायाम और ध्यान साधना—विस्तृत लेख पढ़ें या हमारी लाइव कक्षाओं से जुड़ें।"}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-2xl p-6 border border-[#C28E36]/35 shadow-sm hover:shadow-md transition">
-              <div className="w-12 h-12 rounded-full bg-[#160E0C] text-[#F3D599] flex items-center justify-center text-2xl mb-4">
-                🧘
+          <div className="grid md:grid-cols-3 gap-7">
+            {/* Card 1 */}
+            <div className="group bg-white rounded-2xl overflow-hidden border border-[#C28E36]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <div className="relative h-28 bg-gradient-to-br from-[#160E0C] via-[#2B1B15] to-[#4A2B18] p-5 flex items-end justify-between border-b-2 border-[#C28E36]">
+                <div className="w-12 h-12 rounded-xl bg-[#FAF6EE]/10 border border-[#F3D599]/40 backdrop-blur flex items-center justify-center text-2xl">
+                  🧘
+                </div>
+                <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#C28E36]/25 text-[#F3D599] border border-[#F3D599]/30">
+                  {isEn ? "45 Min • Beginner" : "45 मिनट • शुरुआती"}
+                </span>
               </div>
-              <h3 className="text-xl font-serif text-[#160E0C]">
-                {isEn ? "Hatha & Surya Namaskar" : "हठ योग एवं सूर्य नमस्कार"}
-              </h3>
-              <p className="text-sm text-[#4A3B32] mt-2 leading-relaxed">
-                {isEn
-                  ? "Strengthen your spine, boost immunity, and awaken morning energy with classical postures and Surya Namaskar."
-                  : "शरीर की लचक, रोग-प्रतिरोधक क्षमता और प्रातःकालीन ऊर्जा के लिए शास्त्रीय आसनों और सूर्य नमस्कार का अभ्यास।"}
-              </p>
-              <a
-                href="#inquiry"
-                onClick={() => setSelectedInterest("हठ योग एवं सूर्य नमस्कार सत्र")}
-                className="inline-block mt-4 text-xs font-bold text-[#C84B1C] hover:underline"
-              >
-                {isEn ? "Join Morning Session →" : "प्रातः सत्र से जुड़ें →"}
-              </a>
+              <div className="p-6 flex-1 flex flex-col">
+                <h3 className="text-xl font-serif font-bold text-[#160E0C]">
+                  {isEn ? "Hatha & Surya Namaskar" : "हठ योग एवं सूर्य नमस्कार"}
+                </h3>
+                <p className="text-sm text-[#4A3B32] mt-2 leading-relaxed">
+                  {isEn
+                    ? "Strengthen your spine, boost immunity, and awaken morning energy with classical postures."
+                    : "शरीर की लचक, रोग-प्रतिरोधक क्षमता और प्रातःकालीन ऊर्जा के लिए शास्त्रीय आसनों का अभ्यास।"}
+                </p>
+                <ul className="mt-4 space-y-1.5 text-xs text-[#3D2E25]">
+                  <li>✓ {isEn ? "12-step Surya Namaskar flow" : "12 चरण सूर्य नमस्कार अभ्यास"}</li>
+                  <li>✓ {isEn ? "Back pain & posture relief" : "कमर दर्द एवं शरीर संतुलन"}</li>
+                </ul>
+                <a
+                  href="#inquiry"
+                  onClick={() => setSelectedInterest("हठ योग एवं सूर्य नमस्कार सत्र")}
+                  className="mt-auto pt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#C84B1C] group-hover:translate-x-1 transition-transform"
+                >
+                  {isEn ? "Join Morning Session →" : "प्रातः सत्र से जुड़ें →"}
+                </a>
+              </div>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-[#C28E36]/35 shadow-sm hover:shadow-md transition">
-              <div className="w-12 h-12 rounded-full bg-[#160E0C] text-[#F3D599] flex items-center justify-center text-2xl mb-4">
-                🌬️
+            {/* Card 2 */}
+            <div className="group bg-white rounded-2xl overflow-hidden border border-[#C28E36]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <div className="relative h-28 bg-gradient-to-br from-[#160E0C] via-[#2A1D16] to-[#3B2618] p-5 flex items-end justify-between border-b-2 border-[#C28E36]">
+                <div className="w-12 h-12 rounded-xl bg-[#FAF6EE]/10 border border-[#F3D599]/40 backdrop-blur flex items-center justify-center text-2xl">
+                  🌬️
+                </div>
+                <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#C28E36]/25 text-[#F3D599] border border-[#F3D599]/30">
+                  {isEn ? "30 Min • All Levels" : "30 मिनट • सभी के लिए"}
+                </span>
               </div>
-              <h3 className="text-xl font-serif text-[#160E0C]">
-                {isEn ? "Pranayama & Breathwork" : "प्राणायाम एवं श्वास साधना"}
-              </h3>
-              <p className="text-sm text-[#4A3B32] mt-2 leading-relaxed">
-                {isEn
-                  ? "Master Anulom-Vilom, Kapalbhati, and Bhramari to reduce stress, calm the nervous system, and improve focus."
-                  : "तनाव मुक्ति, मानसिक शांति और एकाग्रता के लिए अनुलोम-विलोम, कपालभाति और भ्रामरी प्राणायाम का सही अभ्यास।"}
-              </p>
-              <a
-                href="#inquiry"
-                onClick={() => setSelectedInterest("प्राणायाम एवं श्वास साधना")}
-                className="inline-block mt-4 text-xs font-bold text-[#C84B1C] hover:underline"
-              >
-                {isEn ? "Learn Pranayama →" : "प्राणायाम सीखें →"}
-              </a>
+              <div className="p-6 flex-1 flex flex-col">
+                <h3 className="text-xl font-serif font-bold text-[#160E0C]">
+                  {isEn ? "Pranayama & Breathwork" : "प्राणायाम एवं श्वास साधना"}
+                </h3>
+                <p className="text-sm text-[#4A3B32] mt-2 leading-relaxed">
+                  {isEn
+                    ? "Master Anulom-Vilom, Kapalbhati, and Bhramari to reduce stress and calm the mind."
+                    : "तनाव मुक्ति, मानसिक शांति और एकाग्रता के लिए अनुलोम-विलोम, कपालभाति और भ्रामरी अभ्यास।"}
+                </p>
+                <ul className="mt-4 space-y-1.5 text-xs text-[#3D2E25]">
+                  <li>✓ {isEn ? "Lung capacity & detox" : "फेफड़ों की क्षमता एवं शुद्धि"}</li>
+                  <li>✓ {isEn ? "Anxiety & sleep balance" : "तनाव मुक्ति एवं गहरी नींद"}</li>
+                </ul>
+                <a
+                  href="#inquiry"
+                  onClick={() => setSelectedInterest("प्राणायाम एवं श्वास साधना")}
+                  className="mt-auto pt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#C84B1C] group-hover:translate-x-1 transition-transform"
+                >
+                  {isEn ? "Learn Pranayama →" : "प्राणायाम सीखें →"}
+                </a>
+              </div>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-[#C28E36]/35 shadow-sm hover:shadow-md transition">
-              <div className="w-12 h-12 rounded-full bg-[#160E0C] text-[#F3D599] flex items-center justify-center text-2xl mb-4">
-                🕉️
+            {/* Card 3 */}
+            <div className="group bg-white rounded-2xl overflow-hidden border border-[#C28E36]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <div className="relative h-28 bg-gradient-to-br from-[#160E0C] via-[#2C1814] to-[#522414] p-5 flex items-end justify-between border-b-2 border-[#C28E36]">
+                <div className="w-12 h-12 rounded-xl bg-[#FAF6EE]/10 border border-[#F3D599]/40 backdrop-blur flex items-center justify-center text-2xl">
+                  🕉️
+                </div>
+                <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#C28E36]/25 text-[#F3D599] border border-[#F3D599]/30">
+                  {isEn ? "20 Min • Daily" : "20 मिनट • दैनिक"}
+                </span>
               </div>
-              <h3 className="text-xl font-serif text-[#160E0C]">
-                {isEn ? "Dhyana & Ganga Meditation" : "ध्यान एवं मंत्र साधना"}
-              </h3>
-              <p className="text-sm text-[#4A3B32] mt-2 leading-relaxed">
-                {isEn
-                  ? "Experience deep inner stillness through guided meditation, mantra chanting, and mindfulness practices."
-                  : "मंत्र जप, साक्षी भाव और ध्यान के माध्यम से गहरी आंतरिक शांति और आत्मिक उन्नति का अनुभव करें।"}
-              </p>
-              <a
-                href="#inquiry"
-                onClick={() => setSelectedInterest("ध्यान एवं मंत्र साधना")}
-                className="inline-block mt-4 text-xs font-bold text-[#C84B1C] hover:underline"
-              >
-                {isEn ? "Explore Meditation →" : "ध्यान सत्र देखें →"}
-              </a>
+              <div className="p-6 flex-1 flex flex-col">
+                <h3 className="text-xl font-serif font-bold text-[#160E0C]">
+                  {isEn ? "Dhyana & Mantra Sadhana" : "ध्यान एवं मंत्र साधना"}
+                </h3>
+                <p className="text-sm text-[#4A3B32] mt-2 leading-relaxed">
+                  {isEn
+                    ? "Experience deep inner stillness through guided meditation and sacred mantra chanting."
+                    : "मंत्र जप, साक्षी भाव और ध्यान के माध्यम से गहरी आंतरिक शांति और आत्मिक उन्नति का अनुभव।"}
+                </p>
+                <ul className="mt-4 space-y-1.5 text-xs text-[#3D2E25]">
+                  <li>✓ {isEn ? "Guided Om & Gayatri focus" : "ॐ एवं गायत्री ध्यान मार्गदर्शन"}</li>
+                  <li>✓ {isEn ? "Mental clarity & peace" : "मानसिक एकाग्रता एवं शांत चित्त"}</li>
+                </ul>
+                <a
+                  href="#inquiry"
+                  onClick={() => setSelectedInterest("ध्यान एवं मंत्र साधना")}
+                  className="mt-auto pt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#C84B1C] group-hover:translate-x-1 transition-transform"
+                >
+                  {isEn ? "Explore Meditation →" : "ध्यान सत्र देखें →"}
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Live Yoga Classes Strip */}
-          <div className="mt-10 bg-[#160E0C] text-[#FAF6EE] rounded-2xl p-6 sm:p-8 border border-[#C28E36]/60 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <span className="text-[11px] font-bold tracking-widest uppercase text-[#F3D599]">
-                {isEn ? "LIVE ONLINE & OFFLINE BATCHES" : "ऑनलाइन एवं ऑफलाइन योग कक्षाएं"}
-              </span>
-              <h3 className="text-2xl font-serif text-[#F3D599] mt-1">
-                {isEn ? "Join Our Daily Yoga Classes" : "हमारे दैनिक योग सत्र से जुड़ें"}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#E8DFD1] mt-2">
-                {isEn
-                  ? "Morning: 6:00 AM – 7:00 AM IST  •  Evening: 6:00 PM – 7:00 PM IST  •  Hindi & English"
-                  : "प्रातः बैच: 6:00 – 7:00 AM  •  सायं बैच: 6:00 – 7:00 PM  •  व्यक्तिगत एवं समूह कक्षाएं"}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href="#articles"
-                className="px-5 py-2.5 rounded-md border border-[#C28E36] text-[#F3D599] hover:bg-[#241814] text-xs font-semibold transition"
-              >
-                {isEn ? "Read Yoga Articles" : "योग लेख पढ़ें"}
-              </a>
-              <a
-                href="#inquiry"
-                onClick={() => setSelectedInterest("दैनिक योग क्लास (Online / Offline)")}
-                className="px-5 py-2.5 rounded-md bg-[#C84B1C] hover:bg-[#A63A12] text-[#FAF6EE] text-xs font-semibold transition"
-              >
-                {isEn ? "Book a Class →" : "क्लास बुक करें →"}
-              </a>
+          {/* Premium Live Yoga Classes Banner */}
+          <div className="relative mt-12 rounded-3xl overflow-hidden border-2 border-[#C28E36] shadow-2xl">
+            <img
+              src="/images/tour-haridwar.webp"
+              alt="Yoga & Ganga Meditation"
+              className="absolute inset-0 w-full h-full object-cover opacity-30"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#120A08]/95 via-[#160E0C]/90 to-[#2A160E]/85" />
+
+            <div className="relative p-7 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C84B1C]/25 border border-[#C84B1C]/60 text-[#F3D599] text-[11px] font-bold tracking-wider uppercase">
+                  <span className="w-2 h-2 rounded-full bg-[#FF6B35] animate-pulse" />
+                  {isEn ? "LIVE ONLINE & OFFLINE BATCHES" : "ऑनलाइन एवं ऑफलाइन योग कक्षाएं"}
+                </div>
+                <h3 className="text-2xl sm:text-4xl font-serif text-[#F3D599] mt-3">
+                  {isEn ? "Join Our Daily Yoga Classes" : "हमारे दैनिक योग सत्र से जुड़ें"}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#E8DFD1] mt-2 max-w-xl">
+                  {isEn
+                    ? "Personal & group sessions guided in Hindi & English. First trial session is complimentary for new seekers."
+                    : "हिंदी और अंग्रेजी में व्यक्तिगत एवं समूह कक्षाएं। नए साधकों के लिए प्रथम परिचय सत्र निःशुल्क है।"}
+                </p>
+
+                <div className="mt-5 grid sm:grid-cols-2 gap-3 max-w-lg">
+                  <div className="bg-white/5 border border-[#C28E36]/40 rounded-xl p-3.5 backdrop-blur-sm">
+                    <p className="text-[11px] text-[#F3D599] font-bold uppercase tracking-wider">
+                      {isEn ? "🌅 Morning Batch" : "🌅 प्रातः बैच"}
+                    </p>
+                    <p className="text-sm font-semibold text-white mt-0.5">6:00 AM – 7:00 AM IST</p>
+                  </div>
+                  <div className="bg-white/5 border border-[#C28E36]/40 rounded-xl p-3.5 backdrop-blur-sm">
+                    <p className="text-[11px] text-[#F3D599] font-bold uppercase tracking-wider">
+                      {isEn ? "🌇 Evening Batch" : "🌇 सायं बैच"}
+                    </p>
+                    <p className="text-sm font-semibold text-white mt-0.5">6:00 PM – 7:00 PM IST</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+                <a
+                  href="#inquiry"
+                  onClick={() => setSelectedInterest("दैनिक योग क्लास (Online / Offline)")}
+                  className="w-full sm:w-auto lg:w-64 text-center px-6 py-3.5 rounded-xl bg-[#C84B1C] hover:bg-[#E05A24] text-[#FAF6EE] text-sm font-bold shadow-lg transition"
+                >
+                  {isEn ? "Book Free Trial Class →" : "फ्री ट्रायल क्लास बुक करें →"}
+                </a>
+                <a
+                  href="#articles"
+                  className="w-full sm:w-auto lg:w-64 text-center px-6 py-3 rounded-xl border border-[#C28E36] text-[#F3D599] hover:bg-white/10 text-xs font-semibold transition"
+                >
+                  {isEn ? "📖 Read Yoga Articles" : "📖 योग से जुड़े लेख पढ़ें"}
+                </a>
+              </div>
             </div>
           </div>
         </div>
