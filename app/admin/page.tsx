@@ -62,11 +62,52 @@ export default function AdminDashboard() {
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
 
-  const [sectionTab, setSectionTab] = useState<"articles" | "tours">("articles");
+  const [sectionTab, setSectionTab] = useState<"articles" | "tours" | "reviews">("articles");
   const [articleStatusTab, setArticleStatusTab] = useState<"draft" | "published">("published");
 
   const [articles, setArticles] = useState<Article[]>([]);
   const [tours, setTours] = useState<TourItem[]>([]);
+  const [reviews, setReviews] = useState<any[]>([]);
+  const [reviewFilter, setReviewFilter] = useState<"pending" | "approved">("pending");
+
+  async function loadReviews() {
+    try {
+      const snap = await getDocs(collection(db, "reviews"));
+      const items = snap.docs
+        .map((d) => ({ id: d.id, ...(d.data() as any) }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      setReviews(items);
+    } catch (e) {
+      console.error("Failed to load reviews:", e);
+    }
+  }
+
+  async function handleReviewStatus(id: string, status: "approved" | "pending") {
+    try {
+      await updateDoc(doc(db, "reviews", id), { status });
+      setReviews((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
+      setToast(status === "approved" ? "Review approved & live!" : "Review moved to pending.");
+    } catch (e) {
+      console.error(e);
+      setToast("Error updating review status.");
+    }
+  }
+
+  async function handleDeleteReview(id: string) {
+    if (!confirm("Delete this review permanently?")) return;
+    try {
+      await deleteDoc(doc(db, "reviews", id));
+      setReviews((prev) => prev.filter((r) => r.id !== id));
+      setToast("Review deleted.");
+    } catch (e) {
+      console.error(e);
+      setToast("Error deleting review.");
+    }
+  }
+
+  useEffect(() => {
+    if (user) loadReviews();
+  }, [user]);
   const [editingArticle, setEditingArticle] = useState<Article | null>(null);
   const [uploadingTarget, setUploadingTarget] = useState<string | null>(null);
   const [toast, setToast] = useState("");
@@ -376,7 +417,128 @@ export default function AdminDashboard() {
           >
             <Compass className="w-4 h-4" /> आध्यात्मिक यात्रा पैकेज ({tours.length})
           </button>
+          <button
+            onClick={() => {
+              setSectionTab("reviews");
+              loadReviews();
+            }}
+            className={`px-5 py-2.5 rounded-xl font-bold text-sm transition ${
+              sectionTab === "reviews"
+                ? "bg-[#C84B1C] text-white"
+                : "bg-white text-[#160E0C] border border-[#C28E36]/40"
+            }`}
+          >
+            Reviews ({reviews.filter((r) => r.status === "pending").length} Pending)
+          </button>
         </div>
+
+        {sectionTab === "reviews" && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setReviewFilter("pending")}
+                  className={`px-4 py-2 rounded-lg text-sm font-bold ${
+                    reviewFilter === "pending"
+                      ? "bg-[#160E0C] text-[#F3D599]"
+                      : "bg-white text-[#160E0C] border border-[#C28E36]/40"
+                  }`}
+                >
+                  Pending ({reviews.filter((r) => r.status === "pending").length})
+                </button>
+                <button
+                  onClick={() => setReviewFilter("approved")}
+                  className={`px-4 py-2 rounded-lg text-sm font-bold ${
+                    reviewFilter === "approved"
+                      ? "bg-[#160E0C] text-[#F3D599]"
+                      : "bg-white text-[#160E0C] border border-[#C28E36]/40"
+                  }`}
+                >
+                  Approved ({reviews.filter((r) => r.status === "approved").length})
+                </button>
+              </div>
+              <button
+                onClick={loadReviews}
+                className="px-4 py-2 rounded-lg text-xs font-bold bg-white border border-[#C28E36]/40 hover:bg-[#F4ECDC]"
+              >
+                ↻ Refresh
+              </button>
+            </div>
+
+            {reviews.filter((r) => r.status === reviewFilter).length === 0 ? (
+              <div className="bg-white rounded-2xl p-8 text-center border border-[#C28E36]/30 text-sm text-[#5C4528]">
+                No {reviewFilter} reviews yet.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {reviews
+                  .filter((r) => r.status === reviewFilter)
+                  .map((rev) => (
+                    <div
+                      key={rev.id}
+                      className="bg-white rounded-2xl p-5 border border-[#C28E36]/35 shadow-sm flex flex-col justify-between gap-4"
+                    >
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <div>
+                            <h3 className="font-bold text-[#160E0C]">{rev.name}</h3>
+                            <p className="text-xs text-[#C84B1C]">
+                              {rev.city} • {rev.category} • {"★".repeat(rev.rating || 5)}
+                            </p>
+                          </div>
+                          <span className="text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-[#F4ECDC] text-[#5C4528]">
+                            {rev.status}
+                          </span>
+                        </div>
+                        <p className="text-sm text-[#3A2D25] leading-relaxed">“{rev.message}”</p>
+                        {rev.imageUrl && (
+                          <img
+                            src={rev.imageUrl}
+                            alt={rev.name}
+                            className="w-full h-40 object-cover rounded-xl border border-[#C28E36]/25"
+                          />
+                        )}
+                        {rev.youtubeUrl && (
+                          <a
+                            href={rev.youtubeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block text-xs font-bold text-blue-600 underline"
+                          >
+                            ▶ Open YouTube Video
+                          </a>
+                        )}
+                      </div>
+
+                      <div className="flex gap-2 pt-3 border-t border-[#C28E36]/20">
+                        {rev.status === "pending" ? (
+                          <button
+                            onClick={() => handleReviewStatus(rev.id, "approved")}
+                            className="flex-1 py-2 rounded-lg bg-green-600 text-white text-xs font-bold hover:bg-green-700"
+                          >
+                            ✓ Approve & Publish
+                          </button>
+                        ) : (
+                          <button
+                            onClick={() => handleReviewStatus(rev.id, "pending")}
+                            className="flex-1 py-2 rounded-lg bg-amber-600 text-white text-xs font-bold hover:bg-amber-700"
+                          >
+                            Move to Pending
+                          </button>
+                        )}
+                        <button
+                          onClick={() => handleDeleteReview(rev.id)}
+                          className="px-4 py-2 rounded-lg bg-red-600 text-white text-xs font-bold hover:bg-red-700"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {sectionTab === "articles" && (
           <div className="grid lg:grid-cols-12 gap-8 items-start">
