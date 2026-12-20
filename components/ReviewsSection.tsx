@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { collection, addDoc, getDocs, query, where, orderBy, serverTimestamp } from "firebase/firestore";
+import { collection, addDoc, getDocs, query, where, orderBy, limit, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
 export interface ReviewItem {
@@ -83,7 +83,8 @@ export default function ReviewsSection({ isEn }: { isEn: boolean }) {
         const q = query(
           collection(db, "reviews"),
           where("status", "==", "approved"),
-          orderBy("createdAt", "desc")
+          orderBy("createdAt", "desc"),
+          limit(9)
         );
         const snap = await getDocs(q);
         const live: ReviewItem[] = snap.docs.map((d) => ({

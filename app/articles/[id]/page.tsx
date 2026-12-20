@@ -1,3 +1,5 @@
+export const revalidate = 600;
+
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import Link from "next/link";
