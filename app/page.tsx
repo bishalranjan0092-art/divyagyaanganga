@@ -1183,11 +1183,10 @@ export default function HomePage() {
                   <li>✓ {isEn ? "Back pain & posture relief" : "कमर दर्द एवं शरीर संतुलन"}</li>
                 </ul>
                 <a
-                  href="#inquiry"
-                  onClick={() => setSelectedInterest("हठ योग एवं सूर्य नमस्कार सत्र")}
+                  href="/articles/LDjDYZSsbEnCF3n2VQov"
                   className="mt-auto pt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#C84B1C] group-hover:translate-x-1 transition-transform"
                 >
-                  {isEn ? "Join Morning Session →" : "प्रातः सत्र से जुड़ें →"}
+                  {isEn ? "Read Full Article →" : "पूरा लेख पढ़ें →"}
                 </a>
               </div>
             </div>
@@ -1216,11 +1215,10 @@ export default function HomePage() {
                   <li>✓ {isEn ? "Anxiety & sleep balance" : "तनाव मुक्ति एवं गहरी नींद"}</li>
                 </ul>
                 <a
-                  href="#inquiry"
-                  onClick={() => setSelectedInterest("प्राणायाम एवं श्वास साधना")}
+                  href="/articles/JcjabSCCAGHPQKdbMXyt"
                   className="mt-auto pt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#C84B1C] group-hover:translate-x-1 transition-transform"
                 >
-                  {isEn ? "Learn Pranayama →" : "प्राणायाम सीखें →"}
+                  {isEn ? "Read Full Article →" : "पूरा लेख पढ़ें →"}
                 </a>
               </div>
             </div>
@@ -1249,11 +1247,10 @@ export default function HomePage() {
                   <li>✓ {isEn ? "Mental clarity & peace" : "मानसिक एकाग्रता एवं शांत चित्त"}</li>
                 </ul>
                 <a
-                  href="#inquiry"
-                  onClick={() => setSelectedInterest("ध्यान एवं मंत्र साधना")}
+                  href="/articles/oXm45kntS303UsHhOGSR"
                   className="mt-auto pt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#C84B1C] group-hover:translate-x-1 transition-transform"
                 >
-                  {isEn ? "Explore Meditation →" : "ध्यान सत्र देखें →"}
+                  {isEn ? "Read Full Article →" : "पूरा लेख पढ़ें →"}
                 </a>
               </div>
             </div>
