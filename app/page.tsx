@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect, useState, useRef} from "react";
-import { collection, getDocs, query, where } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, query, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
 interface Article {
