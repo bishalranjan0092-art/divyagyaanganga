@@ -1161,11 +1161,15 @@ export default function HomePage() {
           <div className="grid md:grid-cols-3 gap-7">
             {/* Card 1 */}
             <div className="group bg-white rounded-2xl overflow-hidden border border-[#C28E36]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-              <div className="relative h-28 bg-gradient-to-br from-[#160E0C] via-[#2B1B15] to-[#4A2B18] p-5 flex items-end justify-between border-b-2 border-[#C28E36]">
-                <div className="w-12 h-12 rounded-xl bg-[#FAF6EE]/10 border border-[#F3D599]/40 backdrop-blur flex items-center justify-center text-2xl">
-                  🧘
-                </div>
-                <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#C28E36]/25 text-[#F3D599] border border-[#F3D599]/30">
+              <div className="relative h-48 overflow-hidden bg-[#160E0C] border-b-2 border-[#C28E36]">
+                <img
+                  src="/images/yoga-surya.webp"
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/images/tour-haridwar.webp"; }}
+                  alt={isEn ? "Hatha Yoga & Surya Namaskar" : "हठ योग एवं सूर्य नमस्कार"}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#160E0C]/75 via-transparent to-transparent" />
+                <span className="absolute bottom-3 right-3 text-[11px] font-semibold px-3 py-1 rounded-full bg-[#160E0C]/80 text-[#F3D599] border border-[#C28E36]/60 backdrop-blur-sm">
                   {isEn ? "45 Min • Beginner" : "45 मिनट • शुरुआती"}
                 </span>
               </div>
@@ -1193,11 +1197,15 @@ export default function HomePage() {
 
             {/* Card 2 */}
             <div className="group bg-white rounded-2xl overflow-hidden border border-[#C28E36]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-              <div className="relative h-28 bg-gradient-to-br from-[#160E0C] via-[#2A1D16] to-[#3B2618] p-5 flex items-end justify-between border-b-2 border-[#C28E36]">
-                <div className="w-12 h-12 rounded-xl bg-[#FAF6EE]/10 border border-[#F3D599]/40 backdrop-blur flex items-center justify-center text-2xl">
-                  🌬️
-                </div>
-                <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#C28E36]/25 text-[#F3D599] border border-[#F3D599]/30">
+              <div className="relative h-48 overflow-hidden bg-[#160E0C] border-b-2 border-[#C28E36]">
+                <img
+                  src="/images/yoga-pranayama.webp"
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/images/tour-haridwar.webp"; }}
+                  alt={isEn ? "Pranayama & Breathwork" : "प्राणायाम एवं श्वास साधना"}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#160E0C]/75 via-transparent to-transparent" />
+                <span className="absolute bottom-3 right-3 text-[11px] font-semibold px-3 py-1 rounded-full bg-[#160E0C]/80 text-[#F3D599] border border-[#C28E36]/60 backdrop-blur-sm">
                   {isEn ? "30 Min • All Levels" : "30 मिनट • सभी के लिए"}
                 </span>
               </div>
@@ -1225,11 +1233,15 @@ export default function HomePage() {
 
             {/* Card 3 */}
             <div className="group bg-white rounded-2xl overflow-hidden border border-[#C28E36]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-              <div className="relative h-28 bg-gradient-to-br from-[#160E0C] via-[#2C1814] to-[#522414] p-5 flex items-end justify-between border-b-2 border-[#C28E36]">
-                <div className="w-12 h-12 rounded-xl bg-[#FAF6EE]/10 border border-[#F3D599]/40 backdrop-blur flex items-center justify-center text-2xl">
-                  🕉️
-                </div>
-                <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#C28E36]/25 text-[#F3D599] border border-[#F3D599]/30">
+              <div className="relative h-48 overflow-hidden bg-[#160E0C] border-b-2 border-[#C28E36]">
+                <img
+                  src="/images/yoga-dhyana.webp"
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/images/tour-haridwar.webp"; }}
+                  alt={isEn ? "Dhyana & Mantra Sadhana" : "ध्यान एवं मंत्र साधना"}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#160E0C]/75 via-transparent to-transparent" />
+                <span className="absolute bottom-3 right-3 text-[11px] font-semibold px-3 py-1 rounded-full bg-[#160E0C]/80 text-[#F3D599] border border-[#C28E36]/60 backdrop-blur-sm">
                   {isEn ? "20 Min • Daily" : "20 मिनट • दैनिक"}
                 </span>
               </div>
