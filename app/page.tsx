@@ -1215,6 +1215,38 @@ export default function HomePage() {
               </a>
             </div>
           </div>
+
+          {/* Live Yoga Classes Strip */}
+          <div className="mt-10 bg-[#160E0C] text-[#FAF6EE] rounded-2xl p-6 sm:p-8 border border-[#C28E36]/60 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+              <span className="text-[11px] font-bold tracking-widest uppercase text-[#F3D599]">
+                {isEn ? "LIVE ONLINE & OFFLINE BATCHES" : "ऑनलाइन एवं ऑफलाइन योग कक्षाएं"}
+              </span>
+              <h3 className="text-2xl font-serif text-[#F3D599] mt-1">
+                {isEn ? "Join Our Daily Yoga Classes" : "हमारे दैनिक योग सत्र से जुड़ें"}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#E8DFD1] mt-2">
+                {isEn
+                  ? "Morning: 6:00 AM – 7:00 AM IST  •  Evening: 6:00 PM – 7:00 PM IST  •  Hindi & English"
+                  : "प्रातः बैच: 6:00 – 7:00 AM  •  सायं बैच: 6:00 – 7:00 PM  •  व्यक्तिगत एवं समूह कक्षाएं"}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <a
+                href="#articles"
+                className="px-5 py-2.5 rounded-md border border-[#C28E36] text-[#F3D599] hover:bg-[#241814] text-xs font-semibold transition"
+              >
+                {isEn ? "Read Yoga Articles" : "योग लेख पढ़ें"}
+              </a>
+              <a
+                href="#inquiry"
+                onClick={() => setSelectedInterest("दैनिक योग क्लास (Online / Offline)")}
+                className="px-5 py-2.5 rounded-md bg-[#C84B1C] hover:bg-[#A63A12] text-[#FAF6EE] text-xs font-semibold transition"
+              >
+                {isEn ? "Book a Class →" : "क्लास बुक करें →"}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
