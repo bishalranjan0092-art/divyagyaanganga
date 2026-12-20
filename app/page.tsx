@@ -276,9 +276,11 @@ export default function HomePage() {
       <header className="sticky top-0 z-40 bg-[#FAF6EE]/95 backdrop-blur border-b border-[#C28E36]/35">
         <div className="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center">
           <a href="#" className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-[#160E0C] border border-[#C28E36] text-[#F3D599] flex items-center justify-center text-xl">
-              ॐ
-            </div>
+            <img
+              src="/images/logo.webp"
+              alt="Divya Gyaan Ganga"
+              className="w-11 h-11 rounded-full object-cover border border-[#C28E36] bg-[#160E0C]"
+            />
             <div>
               <h1 className="text-xl text-[#160E0C] leading-tight">दिव्य ज्ञान गंगा</h1>
               <span className="text-[11px] tracking-[2.2px] uppercase text-[#C84B1C] font-bold block">
