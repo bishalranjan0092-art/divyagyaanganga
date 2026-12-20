@@ -116,7 +116,7 @@ const DEFAULT_TOURS: TourItem[] = [
 
 export default function HomePage() {
   const [lang, setLang] = useState<"hi" | "en">("hi");
-  const [articles, setArticles] = useState<Article[]>(DEFAULT_ARTICLES);
+  const [articles, setArticles] = useState<Article[]>([]);
   const [tours, setTours] = useState<TourItem[]>(DEFAULT_TOURS);
   const [activeArticle, setActiveArticle] = useState<Article | null>(null);
   const [selectedCat, setSelectedCat] = useState<string>("all");
@@ -216,7 +216,7 @@ export default function HomePage() {
         const artSnap = await getDocs(query(collection(db, "articles"), where("status", "==", "published")));
         const liveArts = artSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Article, "id">) }));
         if (liveArts.length > 0) {
-          setArticles([...liveArts, ...DEFAULT_ARTICLES]);
+          setArticles(liveArts);
         }
       } catch {}
 
