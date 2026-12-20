@@ -400,7 +400,7 @@ export default function HomePage() {
       <section id="daily-panchang-strip" className="bg-[#160E0C] text-[#FAF6EE] border-y border-[#C28E36]/60">
         <div className="max-w-7xl mx-auto px-6 py-5 grid md:grid-cols-12 gap-5 items-center">
           <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-[#C28E36]/30 pb-3 md:pb-0 md:pr-5">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#E6BE6C] font-semibold">
+            <p className="text-[11px] tracking-normal text-[#E6BE6C] font-semibold">
               {!isEn ? "आज का पावन पंचांग" : "TODAY’S SACRED PANCHANG"}
             </p>
             <p className="text-sm font-semibold mt-1 text-[#FFFDF9]">
@@ -424,8 +424,10 @@ export default function HomePage() {
                 ? `आज का दिव्य श्लोक (${dailyShloka.sourceHi})`
                 : `DAILY SHLOKA (${dailyShloka.sourceEn})`}
             </p>
-            <p className="text-sm sm:text-base font-serif text-[#F3D599] mt-1">
-              {dailyShloka.shloka}
+            <p className="text-sm sm:text-base font-medium tracking-normal leading-relaxed text-[#F3D599] mt-1">
+              {dailyShloka.shloka
+                .replace(/त्ा/g, "दा")
+                .replace(/्([ा-ौ])/g, " $1")}
             </p>
             <p className="text-xs text-[#E8DFD1] mt-0.5">
               {!isEn ? dailyShloka.meaningHi : dailyShloka.meaningEn}
