@@ -1354,12 +1354,30 @@ export default function HomePage() {
             </div>
             <div>
               <label className="block text-xs font-bold mb-1">{isEn ? "Area of Interest" : "विषय चुनें"}</label>
-              <input
-                type="text"
+              <select
                 value={selectedInterest}
                 onChange={(e) => setSelectedInterest(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-lg border border-[#C28E36]/45 bg-[#FAF6EE] text-sm"
-              />
+              >
+                <option value="हरिद्वार - ऋषिकेश आध्यात्मिक यात्रा">
+                  {isEn ? "Haridwar - Rishikesh Spiritual Yatra" : "हरिद्वार - ऋषिकेश आध्यात्मिक यात्रा"}
+                </option>
+                <option value="चार धाम यात्रा">
+                  {isEn ? "Char Dham Yatra" : "चार धाम यात्रा"}
+                </option>
+                <option value="पूजा संकल्प / हवन / अनुष्ठान">
+                  {isEn ? "Puja Sankalp / Havan / Anushthan" : "पूजा संकल्प / हवन / अनुष्ठान"}
+                </option>
+                <option value="गंगाजल एवं रुद्राक्ष">
+                  {isEn ? "Gangajal & Rudraksha" : "गंगाजल एवं रुद्राक्ष"}
+                </option>
+                <option value="योग एवं साधना / लाइव कक्षा">
+                  {isEn ? "Yoga & Sadhana / Live Classes" : "योग एवं साधना / लाइव कक्षा"}
+                </option>
+                <option value="अन्य आध्यात्मिक जिज्ञासा">
+                  {isEn ? "Other Spiritual Inquiry" : "अन्य आध्यात्मिक जिज्ञासा"}
+                </option>
+              </select>
             </div>
             <div>
               <label className="block text-xs font-bold mb-1">{isEn ? "Country / City" : "देश / शहर"}</label>
