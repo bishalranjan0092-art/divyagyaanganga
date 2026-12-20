@@ -297,6 +297,12 @@ export default function HomePage() {
             <a href="#tours" className="hover:text-[#C84B1C]">
               {isEn ? "Sacred India Tours" : "आध्यात्मिक भारत यात्रा"}
             </a>
+            <a href="#yoga" className="hover:text-[#C84B1C]">
+              {isEn ? "Yoga" : "योग एवं साधना"}
+            </a>
+            <a href="#about" className="hover:text-[#C84B1C]">
+              {isEn ? "About Us" : "हमारे बारे में"}
+            </a>
             <a href="#inquiry" className="hover:text-[#C84B1C]">
               {isEn ? "Vedic Seva & Inquiry" : "वैदिक सेवा एवं संपर्क"}
             </a>
@@ -1125,6 +1131,143 @@ export default function HomePage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Yoga & Wellness Section */}
+      <section id="yoga" className="bg-[#FAF6EE] py-16 px-6 border-t border-[#C28E36]/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-bold tracking-widest uppercase text-[#C84B1C]">
+              {isEn ? "YOGA & HOLISTIC WELLNESS" : "योग, प्राणायाम एवं ध्यान"}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif text-[#160E0C] mt-2">
+              {isEn ? "Balance Body, Mind & Soul" : "शरीर, मन और आत्मा का दिव्य संतुलन"}
+            </h2>
+            <p className="text-sm text-[#4A3B32] mt-3">
+              {isEn
+                ? "Daily traditional yoga, pranayama, and guided meditation practices rooted in authentic Sanatan wisdom."
+                : "प्राचीन सनातन परंपरा पर आधारित दैनिक योगाभ्यास, प्राणायाम और ध्यान साधना से पाएं स्वस्थ जीवन और मानसिक शांति।"}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-white rounded-2xl p-6 border border-[#C28E36]/35 shadow-sm hover:shadow-md transition">
+              <div className="w-12 h-12 rounded-full bg-[#160E0C] text-[#F3D599] flex items-center justify-center text-2xl mb-4">
+                🧘
+              </div>
+              <h3 className="text-xl font-serif text-[#160E0C]">
+                {isEn ? "Hatha & Surya Namaskar" : "हठ योग एवं सूर्य नमस्कार"}
+              </h3>
+              <p className="text-sm text-[#4A3B32] mt-2 leading-relaxed">
+                {isEn
+                  ? "Strengthen your spine, boost immunity, and awaken morning energy with classical postures and Surya Namaskar."
+                  : "शरीर की लचक, रोग-प्रतिरोधक क्षमता और प्रातःकालीन ऊर्जा के लिए शास्त्रीय आसनों और सूर्य नमस्कार का अभ्यास।"}
+              </p>
+              <a
+                href="#inquiry"
+                onClick={() => setSelectedInterest("हठ योग एवं सूर्य नमस्कार सत्र")}
+                className="inline-block mt-4 text-xs font-bold text-[#C84B1C] hover:underline"
+              >
+                {isEn ? "Join Morning Session →" : "प्रातः सत्र से जुड़ें →"}
+              </a>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 border border-[#C28E36]/35 shadow-sm hover:shadow-md transition">
+              <div className="w-12 h-12 rounded-full bg-[#160E0C] text-[#F3D599] flex items-center justify-center text-2xl mb-4">
+                🌬️
+              </div>
+              <h3 className="text-xl font-serif text-[#160E0C]">
+                {isEn ? "Pranayama & Breathwork" : "प्राणायाम एवं श्वास साधना"}
+              </h3>
+              <p className="text-sm text-[#4A3B32] mt-2 leading-relaxed">
+                {isEn
+                  ? "Master Anulom-Vilom, Kapalbhati, and Bhramari to reduce stress, calm the nervous system, and improve focus."
+                  : "तनाव मुक्ति, मानसिक शांति और एकाग्रता के लिए अनुलोम-विलोम, कपालभाति और भ्रामरी प्राणायाम का सही अभ्यास।"}
+              </p>
+              <a
+                href="#inquiry"
+                onClick={() => setSelectedInterest("प्राणायाम एवं श्वास साधना")}
+                className="inline-block mt-4 text-xs font-bold text-[#C84B1C] hover:underline"
+              >
+                {isEn ? "Learn Pranayama →" : "प्राणायाम सीखें →"}
+              </a>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 border border-[#C28E36]/35 shadow-sm hover:shadow-md transition">
+              <div className="w-12 h-12 rounded-full bg-[#160E0C] text-[#F3D599] flex items-center justify-center text-2xl mb-4">
+                🕉️
+              </div>
+              <h3 className="text-xl font-serif text-[#160E0C]">
+                {isEn ? "Dhyana & Ganga Meditation" : "ध्यान एवं मंत्र साधना"}
+              </h3>
+              <p className="text-sm text-[#4A3B32] mt-2 leading-relaxed">
+                {isEn
+                  ? "Experience deep inner stillness through guided meditation, mantra chanting, and mindfulness practices."
+                  : "मंत्र जप, साक्षी भाव और ध्यान के माध्यम से गहरी आंतरिक शांति और आत्मिक उन्नति का अनुभव करें।"}
+              </p>
+              <a
+                href="#inquiry"
+                onClick={() => setSelectedInterest("ध्यान एवं मंत्र साधना")}
+                className="inline-block mt-4 text-xs font-bold text-[#C84B1C] hover:underline"
+              >
+                {isEn ? "Explore Meditation →" : "ध्यान सत्र देखें →"}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Us Section */}
+      <section id="about" className="bg-[#160E0C] text-[#FAF6EE] py-16 px-6 border-y-2 border-[#C28E36]">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <span className="text-xs font-bold tracking-widest uppercase text-[#F3D599]">
+              {isEn ? "ABOUT DIVYA GYAAN GANGA" : "हमारे बारे में"}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif text-[#F3D599] mt-2 leading-snug">
+              {isEn
+                ? "Spreading Authentic Sanatan Wisdom Worldwide"
+                : "प्रामाणिक सनातन ज्ञान और आध्यात्मिक सेवा का सेतु"}
+            </h2>
+            <p className="text-sm text-[#E8DFD1] mt-4 leading-relaxed">
+              {isEn
+                ? "Divya Gyaan Ganga is dedicated to preserving and sharing timeless Vedic knowledge, daily scriptural wisdom, authentic pujan essentials, traditional yoga practices, and curated spiritual pilgrimages across India."
+                : "दिव्य ज्ञान गंगा का उद्देश्य प्राचीन वैदिक ज्ञान, दैनिक श्लोक, प्रामाणिक पूजन सामग्री, पारंपरिक योग-साधना और पवित्र तीर्थ यात्राओं को सरल एवं शुद्ध रूप में हर श्रद्धालु तक पहुँचाना है।"}
+            </p>
+            <p className="text-sm text-[#CFC3B4] mt-3 leading-relaxed">
+              {isEn
+                ? "Whether you seek daily spiritual inspiration, energized yantras and idols, or guidance for Haridwar, Kashi, and Vrindavan journeys, we serve you with devotion and authenticity."
+                : "चाहे आपको दैनिक आध्यात्मिक मार्गदर्शन चाहिए, शुद्ध एवं अभिमंत्रित यंत्र-मूर्तियाँ, या हरिद्वार, काशी और वृंदावन की तीर्थ यात्रा का आयोजन — हम श्रद्धा और प्रामाणिकता के साथ आपकी सेवा में तत्पर हैं।"}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="bg-[#241814] border border-[#C28E36]/40 rounded-2xl p-6 text-center">
+              <p className="text-3xl font-serif text-[#F3D599]">100%</p>
+              <p className="text-xs text-[#E8DFD1] mt-1">
+                {isEn ? "Authentic Pujan Items" : "शुद्ध एवं प्रामाणिक पूजन सामग्री"}
+              </p>
+            </div>
+            <div className="bg-[#241814] border border-[#C28E36]/40 rounded-2xl p-6 text-center">
+              <p className="text-3xl font-serif text-[#F3D599]">Daily</p>
+              <p className="text-xs text-[#E8DFD1] mt-1">
+                {isEn ? "Vedic Shloka & Articles" : "दैनिक श्लोक एवं धार्मिक लेख"}
+              </p>
+            </div>
+            <div className="bg-[#241814] border border-[#C28E36]/40 rounded-2xl p-6 text-center">
+              <p className="text-3xl font-serif text-[#F3D599]">Yoga</p>
+              <p className="text-xs text-[#E8DFD1] mt-1">
+                {isEn ? "Pranayama & Dhyana Guidance" : "योग, प्राणायाम एवं ध्यान मार्गदर्शन"}
+              </p>
+            </div>
+            <div className="bg-[#241814] border border-[#C28E36]/40 rounded-2xl p-6 text-center">
+              <p className="text-3xl font-serif text-[#F3D599]">24/7</p>
+              <p className="text-xs text-[#E8DFD1] mt-1">
+                {isEn ? "Pilgrimage & Seva Support" : "तीर्थ यात्रा एवं सेवा सहायता"}
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
